@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Геометрия 7–11 класс — Темы, формулы, правила</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+:root{--accent:#fc3f1d;--bg:#f5f7fa;--card-bg:#fff;--card-border:#eef0f4;--text:#1a1a1a;--text-secondary:#6b7280;--text-muted:#9aa0a6;--formula-bg:#fff3ef;--formula-color:#c72f0d;--mark-bg:#fff3ef;--modal-bg:#fff;--toast-bg:#2a2d36;--toast-text:#e5e7eb;--btn-secondary-bg:#f3f4f6;--btn-secondary-text:#374151;--input-bg:#fff;--input-text:#222;--input-placeholder:#9aa0a6;--modal-overlay:rgba(20,22,28,.55);--progress-track:#e5e7eb;--shadow-color:rgba(0,0,0,.08);--shadow-accent:rgba(252,63,29,.35);--card-font-size:15px;--scrollbar-track:#f0f2f5;--scrollbar-thumb:#c7ccd4;--breadcrumb-color:#8a8f98;--success:#22c55e;--danger:#ef4444;--star:#f5a623;--ease-bounce:cubic-bezier(.34,1.56,.64,1);--ease-smooth:cubic-bezier(.22,1,.36,1)}
+body.dark{--bg:#12141a;--card-bg:#1e2128;--card-border:#2a2d36;--text:#e5e7eb;--text-secondary:#9aa0a6;--text-muted:#6b7280;--formula-bg:#3a2a25;--formula-color:#ff8a6b;--mark-bg:#3a2a25;--modal-bg:#1e2128;--toast-bg:#2a2d36;--toast-text:#e5e7eb;--btn-secondary-bg:#2a2d36;--btn-secondary-text:#e5e7eb;--input-bg:#1e2128;--input-text:#e5e7eb;--input-placeholder:#6b7280;--modal-overlay:rgba(0,0,0,.7);--progress-track:#2a2d36;--shadow-color:rgba(0,0,0,.3);--shadow-accent:rgba(252,63,29,.25);--scrollbar-track:#1e2128;--scrollbar-thumb:#3a3d46;--breadcrumb-color:#9aa0a6}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);min-height:100vh;padding:70px 20px 30px;transition:background .3s ease,color .3s ease}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--scrollbar-track)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.top-controls{position:fixed;top:14px;right:18px;display:flex;gap:8px;z-index:50}
+.font-controls{display:flex;gap:4px;background:var(--card-bg);border-radius:24px;padding:4px;box-shadow:0 2px 10px var(--shadow-color);border:1px solid var(--card-border);transition:background .3s ease,border-color .3s ease}
+.font-controls button{width:34px;height:34px;border:none;border-radius:50%;background:transparent;color:var(--text-secondary);font-size:14px;font-weight:700;cursor:pointer;transition:background .2s ease,color .2s ease,transform .15s ease}
+.font-controls button:hover:not(:disabled){background:var(--accent);color:#fff;transform:scale(1.1)}
+.font-controls button:active:not(:disabled){transform:scale(.92)}
+.font-controls button:disabled{opacity:.35;cursor:not-allowed}
+#settingsBtn,#themeToggle{width:42px;height:42px;border:none;border-radius:50%;background:var(--card-bg);border:1px solid var(--card-border);box-shadow:0 2px 10px var(--shadow-color);font-size:18px;cursor:pointer;transition:transform .25s var(--ease-bounce),box-shadow .2s ease,background .3s ease;color:var(--text)}
+#settingsBtn:hover,#themeToggle:hover{transform:scale(1.1) rotate(8deg);box-shadow:0 4px 16px var(--shadow-accent)}
+#settingsBtn:active,#themeToggle:active{transform:scale(.95)}
+.container{max-width:1100px;margin:0 auto}
+.header{text-align:center;margin-bottom:28px}
+.header h1{font-size:34px;color:var(--text);margin-bottom:8px}
+.header h1 span{color:var(--accent)}
+.header p{color:var(--text-secondary);font-size:15px}
+.search-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;align-items:center}
+.search-wrapper{position:relative;flex:1;min-width:200px;display:flex;align-items:center;background:var(--input-bg);border:1px solid var(--card-border);border-radius:14px;box-shadow:0 3px 14px var(--shadow-color);transition:box-shadow .25s ease,border-color .25s ease,background .3s ease}
+.search-wrapper:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--shadow-accent)}
+.search-icon{padding:0 12px;color:var(--text-muted);font-size:15px}
+.search-input{flex:1;border:none;outline:none;background:transparent;color:var(--input-text);font-size:15px;padding:12px 8px 12px 0}
+.search-input::placeholder{color:var(--input-placeholder)}
+.search-input::-webkit-search-cancel-button{display:none}
+.search-clear{border:none;background:transparent;color:var(--text-muted);font-size:20px;line-height:1;cursor:pointer;padding:0 12px;transition:color .2s ease,transform .2s ease}
+.search-clear:hover{color:var(--accent);transform:rotate(90deg)}
+.fav-filter,.random-btn{border:2px solid var(--accent);background:var(--card-bg);color:var(--accent);padding:10px 18px;font-size:14px;font-weight:600;border-radius:24px;cursor:pointer;transition:all .25s var(--ease-smooth);white-space:nowrap;position:relative;overflow:hidden}
+.fav-filter:hover,.random-btn:hover{background:var(--shadow-accent);transform:translateY(-2px);box-shadow:0 4px 14px var(--shadow-accent)}
+.fav-filter:active,.random-btn:active{transform:translateY(0) scale(.97)}
+.fav-filter.active{background:var(--accent);color:#fff;box-shadow:0 4px 14px var(--shadow-accent)}
+.categories{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:26px}
+.category-btn{padding:10px 24px;border:2px solid var(--accent);background:var(--card-bg);color:var(--accent);font-size:15px;font-weight:600;border-radius:24px;cursor:pointer;transition:all .25s var(--ease-smooth);position:relative;overflow:hidden}
+.category-btn:hover{background:var(--shadow-accent);transform:translateY(-2px);box-shadow:0 4px 14px var(--shadow-accent)}
+.category-btn:active{transform:translateY(0) scale(.97)}
+.category-btn.active{background:var(--accent);color:#fff;box-shadow:0 6px 18px var(--shadow-accent);animation:btnActivePulse .4s var(--ease-bounce)}
+@keyframes btnActivePulse{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.progress-container{margin-bottom:20px}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;color:var(--text-secondary)}
+.reset-progress{border:none;background:transparent;color:var(--text-muted);font-size:12px;cursor:pointer;text-decoration:underline;transition:color .2s ease}
+.reset-progress:hover{color:var(--accent)}
+.progress-bar{height:8px;background:var(--progress-track);border-radius:6px;overflow:hidden;transition:background .3s ease}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#ff6a45);width:0%;border-radius:6px;transition:width .5s var(--ease-smooth);position:relative}
+.progress-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shimmer 2.2s infinite;opacity:0;transition:opacity .3s ease}
+.progress-fill:not([style*="width:0%"]):not([style*="width: 0%"])::after{opacity:1}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.progress-fill.pulse{animation:pulseProgress .7s ease}
+@keyframes pulseProgress{0%{box-shadow:0 0 0 0 var(--shadow-accent)}60%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.grade-section{display:block}
+.grade-title{font-size:22px;margin-bottom:8px;padding-left:12px;border-left:5px solid var(--accent);color:var(--text)}
+.theme-counter{font-size:13px;color:var(--text-muted);margin-bottom:18px;padding-left:17px;transition:opacity .25s ease}
+.themes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.theme-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:18px;box-shadow:0 3px 14px var(--shadow-color);cursor:pointer;transition:transform .3s var(--ease-smooth),box-shadow .3s var(--ease-smooth),border-color .25s ease,background .3s ease,opacity .3s ease;font-size:var(--card-font-size);animation:cardFadeIn .45s var(--ease-smooth) both;outline:none;position:relative;overflow:hidden}
+@keyframes cardFadeIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.theme-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--shadow-accent),transparent 60%);opacity:0;transition:opacity .35s ease;pointer-events:none}
+@media(hover:hover){.theme-card:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 14px 30px var(--shadow-accent);border-color:var(--accent)}.theme-card:hover::before{opacity:.18}.theme-card:hover .num{transform:scale(1.15) rotate(-6deg)}}
+.theme-card:active{transform:translateY(-2px) scale(.99)}
+.theme-card .num{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;background:var(--formula-bg);color:var(--accent);border-radius:50%;font-weight:700;font-size:14px;margin-bottom:8px;transition:transform .35s var(--ease-bounce),background .25s ease,color .25s ease}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.card-actions{display:flex;gap:4px}
+.card-actions button{width:30px;height:30px;border:none;background:transparent;color:var(--text-muted);font-size:16px;border-radius:50%;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s var(--ease-bounce);position:relative}
+.card-actions button:hover{background:var(--formula-bg);color:var(--accent);transform:scale(1.15)}
+.card-actions button:active{transform:scale(.9)}
+.card-actions .fav-btn.active{color:var(--star)}
+.card-actions .progress-btn.active{color:var(--success);background:rgba(34,197,94,.12)}
+.theme-card h3{font-size:1.06em;font-weight:600;color:var(--text);margin-bottom:6px;line-height:1.35}
+.theme-card p{font-size:.87em;color:var(--text-secondary);line-height:1.45}
+.theme-card.studied{border-color:var(--success)}
+.theme-card.studied .num{background:rgba(34,197,94,.15);color:var(--success)}
+mark{background:var(--mark-bg);color:var(--formula-color);padding:0 2px;border-radius:3px;animation:markIn .3s ease}
+@keyframes markIn{from{background:transparent}to{background:var(--mark-bg)}}
+.pop-anim{animation:popAnim .4s var(--ease-bounce)}
+@keyframes popAnim{0%{transform:scale(1)}45%{transform:scale(1.45) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+.load-more{height:60px;display:flex;justify-content:center;align-items:center;margin-top:16px;transition:opacity .3s ease}
+.load-more.hidden{opacity:0;pointer-events:none}
+.load-more-dots{display:flex;gap:6px}
+.load-more-dots span{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:dotBounce 1.2s ease-in-out infinite}
+.load-more-dots span:nth-child(2){animation-delay:.15s}
+.load-more-dots span:nth-child(3){animation-delay:.3s}
+@keyframes dotBounce{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+.empty-state{text-align:center;padding:50px 20px;animation:emptyIn .4s var(--ease-smooth)}
+@keyframes emptyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.empty-icon{font-size:48px;margin-bottom:12px;animation:floatIcon 3s ease-in-out infinite}
+@keyframes floatIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.empty-title{font-size:18px;color:var(--text);margin-bottom:8px}
+.empty-text{font-size:14px;color:var(--text-secondary)}
+.stats{margin-top:40px;padding:16px 20px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;font-size:13px;color:var(--text-secondary);line-height:1.7;transition:background .3s ease,border-color .3s ease}
+.stats strong{color:var(--accent)}
+.footer{text-align:center;margin-top:30px;padding:20px 10px 10px;color:var(--text-muted);font-size:13px}
+.footer p{margin-bottom:10px}
+.footer-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.footer-actions button,.footer-actions a{background:var(--btn-secondary-bg);color:var(--btn-secondary-text);border:none;padding:7px 14px;border-radius:16px;font-size:12px;cursor:pointer;text-decoration:none;transition:background .2s ease,transform .2s var(--ease-bounce),color .2s ease}
+.footer-actions button:hover,.footer-actions a:hover{background:var(--accent);color:#fff;transform:translateY(-2px) scale(1.04)}
+.footer-actions button:active,.footer-actions a:active{transform:translateY(0) scale(.97)}
+.footer-actions .tg-link{background:linear-gradient(135deg,#29a9eb,#1c93d2);color:#fff;display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.footer-actions .tg-link:hover{background:linear-gradient(135deg,#1c93d2,#157ab0);color:#fff;transform:translateY(-2px) scale(1.04)}
+.back-to-top{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border:none;border-radius:50%;background:var(--accent);color:#fff;font-size:22px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px var(--shadow-accent);opacity:0;visibility:hidden;transform:translateY(20px) scale(.8);transition:opacity .35s ease,visibility .35s ease,transform .35s var(--ease-bounce),box-shadow .2s ease;z-index:45}
+.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.back-to-top:hover{transform:translateY(-4px) scale(1.08);box-shadow:0 12px 28px var(--shadow-accent)}
+.back-to-top:active{transform:translateY(-1px) scale(.95)}
+.toast-container{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:200;pointer-events:none}
+.toast{background:var(--toast-bg);color:var(--toast-text);padding:10px 20px;border-radius:24px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(20px) scale(.9);transition:opacity .3s ease,transform .35s var(--ease-bounce)}
+.toast.show{opacity:1;transform:translateY(0) scale(1)}
+.modal-overlay{position:fixed;inset:0;background:var(--modal-overlay);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease;z-index:100}
+.modal-overlay.show{opacity:1;visibility:visible}
+.modal{background:var(--modal-bg);color:var(--text);border-radius:18px;max-width:680px;width:100%;max-height:85vh;overflow-y:auto;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:translateY(28px) scale(.95);transition:transform .35s var(--ease-bounce),background .3s ease;scroll-behavior:smooth}
+.modal-overlay.show .modal{transform:translateY(0) scale(1)}
+.modal-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.modal-header-info{flex:1;min-width:0}
+.breadcrumbs{font-size:12px;color:var(--breadcrumb-color);margin-bottom:6px}
+.breadcrumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.breadcrumbs li{position:relative}
+.breadcrumbs li:not(:last-child)::after{content:"→";margin-left:6px;color:var(--breadcrumb-color);opacity:.7}
+.breadcrumbs li:last-child{color:var(--text-secondary)}
+.modal-header h2{font-size:20px;color:var(--text);line-height:1.3;margin-bottom:4px}
+.modal-views{display:inline-block;font-size:12px;color:var(--text-muted)}
+.close-btn{flex-shrink:0;width:36px;height:36px;border:none;background:var(--btn-secondary-bg);border-radius:50%;font-size:20px;line-height:1;cursor:pointer;color:var(--btn-secondary-text);transition:background .2s ease,color .2s ease,transform .25s var(--ease-bounce)}
+.close-btn:hover{background:var(--accent);color:#fff;transform:rotate(90deg) scale(1.08)}
+.close-btn:active{transform:rotate(90deg) scale(.92)}
+.modal-body h3{font-size:14px;color:var(--accent);margin:18px 0 10px;text-transform:uppercase;letter-spacing:.5px}
+.modal-body ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.modal-body li{background:var(--card-bg);border:1px solid var(--card-border);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.55;color:var(--text);animation:liIn .35s var(--ease-smooth) both;transition:background .3s ease,border-color .3s ease}
+@keyframes liIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+.modal-body li:nth-child(1){animation-delay:.02s}.modal-body li:nth-child(2){animation-delay:.06s}.modal-body li:nth-child(3){animation-delay:.10s}.modal-body li:nth-child(4){animation-delay:.14s}.modal-body li:nth-child(5){animation-delay:.18s}.modal-body li:nth-child(6){animation-delay:.22s}.modal-body li:nth-child(7){animation-delay:.26s}
+.modal-body li strong{color:var(--text)}
+.modal-body li a{color:var(--accent);text-decoration:underline;word-break:break-word}
+.modal-body li a:hover{text-decoration:none}
+.formula{display:inline-block;background:var(--formula-bg);border-radius:6px;padding:2px 8px;font-family:'Cambria','Times New Roman',serif;font-style:italic;font-weight:600;color:var(--formula-color);margin:2px 0;position:relative;transition:transform .2s var(--ease-bounce)}
+.formula:hover{transform:scale(1.04)}
+.copy-btn{display:inline-block;margin-left:6px;border:none;background:transparent;cursor:pointer;font-size:12px;padding:1px 4px;border-radius:4px;opacity:.7;transition:opacity .2s ease,background .2s ease,transform .2s var(--ease-bounce);vertical-align:middle}
+.copy-btn:hover{opacity:1;background:var(--shadow-accent);transform:scale(1.15)}
+.modal-nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.modal-nav-btn{flex:1;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);padding:10px 14px;border-radius:10px;font-size:13px;cursor:pointer;transition:all .2s ease,transform .2s var(--ease-bounce)}
+.modal-nav-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.modal-nav-btn:active:not(:disabled){transform:translateY(0) scale(.97)}
+.modal-nav-btn:disabled{opacity:.4;cursor:not-allowed}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.btn-secondary{border:none;background:var(--btn-secondary-bg);color:var(--btn-secondary-text);padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s ease,transform .2s var(--ease-bounce),color .2s ease}
+.btn-secondary:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+.btn-secondary:active{transform:translateY(0) scale(.96)}
+.settings-modal{max-width:520px}
+.settings-body{display:flex;flex-direction:column;gap:2px}
+.setting-item{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--card-border);animation:liIn .35s var(--ease-smooth) both}
+.setting-item:nth-child(1){animation-delay:.02s}.setting-item:nth-child(2){animation-delay:.06s}.setting-item:nth-child(3){animation-delay:.10s}.setting-item:nth-child(4){animation-delay:.14s}.setting-item:nth-child(5){animation-delay:.18s}.setting-item:nth-child(6){animation-delay:.22s}.setting-item:nth-child(7){animation-delay:.26s}.setting-item:nth-child(8){animation-delay:.30s}
+.setting-item:last-child{border-bottom:none}
+.setting-info{flex:1;min-width:0}
+.setting-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.setting-desc{font-size:12px;color:var(--text-muted)}
+.setting-control{display:flex;align-items:center;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.segmented-btn{border:1px solid var(--card-border);background:var(--card-bg);color:var(--text-secondary);padding:6px 12px;font-size:12px;font-weight:600;border-radius:8px;cursor:pointer;transition:all .2s ease,transform .2s var(--ease-bounce);white-space:nowrap}
+.segmented-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.segmented-btn:active{transform:scale(.96)}
+.segmented-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 10px var(--shadow-accent)}
+.switch{position:relative;display:inline-block;width:44px;height:24px}
+.switch input{opacity:0;width:0;height:0}
+.switch-slider{position:absolute;cursor:pointer;inset:0;background:var(--progress-track);border-radius:24px;transition:background .25s ease}
+.switch-slider::before{content:'';position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:transform .3s var(--ease-bounce);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.switch input:checked + .switch-slider{background:var(--accent)}
+.switch input:checked + .switch-slider::before{transform:translateX(20px)}
+.switch input:focus-visible + .switch-slider{outline:2px solid var(--accent);outline-offset:2px}
+.danger-btn{border:1px solid var(--danger);background:transparent;color:var(--danger);padding:6px 14px;font-size:12px;font-weight:600;border-radius:8px;cursor:pointer;transition:all .2s ease,transform .2s var(--ease-bounce)}
+.danger-btn:hover{background:var(--danger);color:#fff;transform:translateY(-1px)}
+.danger-btn:active{transform:scale(.96)}
+.setting-item.danger .setting-title{color:var(--danger)}
+.privacy-modal .modal-body h3:first-of-type{margin-top:0}
+.privacy-modal .modal-body li{line-height:1.65}
+#snowCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:300;display:none}
+#snowCanvas.active{display:block}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rippleAnim .65s ease-out;pointer-events:none}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.theme-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.category-btn:focus-visible,.fav-filter:focus-visible,.random-btn:focus-visible,.search-input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.no-animations *,body.no-animations *::before,body.no-animations *::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}}
+body.compact .theme-card{padding:12px 14px}
+body.compact .themes-grid{gap:10px}
+body.compact .theme-card h3{font-size:.95em;margin-bottom:4px}
+body.compact .theme-card p{font-size:.8em}
+body.compact .theme-card .num{width:24px;height:24px;line-height:24px;font-size:12px;margin-bottom:6px}
+@media(max-width:900px){.themes-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){body{padding:70px 12px 70px}.header h1{font-size:26px}.themes-grid{grid-template-columns:1fr}.categories{flex-wrap:wrap}.category-btn{flex:1 1 calc(50% - 10px);text-align:center;padding:10px 14px}.search-bar{flex-direction:column;align-items:stretch}.search-wrapper{width:100%}.fav-filter,.random-btn{width:100%;text-align:center}.modal-overlay{padding:0}.modal{max-height:95vh;border-radius:0;padding:20px 16px}.top-controls{top:10px;right:10px;gap:6px}.font-controls button{width:30px;height:30px;font-size:12px}#settingsBtn,#themeToggle{width:36px;height:36px;font-size:15px}.back-to-top{bottom:18px;right:18px;width:42px;height:42px;font-size:18px}.modal-actions{flex-direction:column}.modal-nav{flex-direction:column}.setting-item{flex-direction:column;align-items:flex-start;gap:10px}.setting-control{width:100%;justify-content:flex-end}}
+.print-container{display:none}
+@media print{body{padding:0 !important;background:#fff !important;color:#000 !important}body > *:not(.modal-overlay):not(.print-container){display:none !important}.top-controls,.back-to-top,.toast-container,#snowCanvas,.load-more{display:none !important}.modal-overlay{position:static !important;background:none !important;backdrop-filter:none !important;padding:0 !important;opacity:1 !important;visibility:visible !important;display:block !important}.modal{max-height:none !important;max-width:none !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;overflow:visible !important;transform:none !important}.modal-header .close-btn,.modal-nav,.modal-actions,.copy-btn{display:none !important}.formula{background:none !important;color:#000 !important;border:1px dashed #999}.breadcrumbs{color:#666 !important}body.printing-class > *:not(.print-container){display:none !important}body.printing-class .print-container{display:block !important}body.printing-class .modal-overlay{display:none !important}}
+</style>
+</head>
+<body>
+<canvas id="snowCanvas"></canvas>
+<div class="top-controls">
+  <div class="font-controls">
+    <button id="fontDecrease" aria-label="Уменьшить шрифт">A−</button>
+    <button id="fontIncrease" aria-label="Увеличить шрифт">A+</button>
+  </div>
+  <button id="settingsBtn" aria-label="Настройки">⚙</button>
+  <button id="themeToggle" aria-label="Переключить тему">🌙</button>
+</div>
+<div class="container">
+  <div class="header">
+    <h1>Геометрия <span>7–11 класс</span></h1>
+    <p>Нажми на тему — откроются формулы и правила</p>
+  </div>
+  <div class="search-bar">
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="searchInput" class="search-input" placeholder="Поиск темы..." aria-label="Поиск темы">
+      <button class="search-clear" id="searchClear" aria-label="Очистить поиск" hidden>×</button>
+    </div>
+    <button class="fav-filter" id="favFilter" aria-label="Показать избранное" aria-pressed="false">★ Избранное (0)</button>
+    <button class="random-btn" id="randomBtn" aria-label="Открыть случайную тему">🎲 Случайная</button>
+  </div>
+  <div class="categories" id="categories">
+    <button class="category-btn active" data-grade="7">7 класс</button>
+    <button class="category-btn" data-grade="8">8 класс</button>
+    <button class="category-btn" data-grade="9">9 класс</button>
+    <button class="category-btn" data-grade="10">10 класс</button>
+    <button class="category-btn" data-grade="11">11 класс</button>
+  </div>
+  <div class="progress-container">
+    <div class="progress-header">
+      <span class="progress-label" id="progressLabel">Изучено: 0 из 20</span>
+      <button class="reset-progress" id="resetProgress">Сбросить прогресс</button>
+    </div>
+    <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="20" id="progressBar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+  <div class="grade-section">
+    <h2 class="grade-title" id="gradeTitle">Темы: 7 класс</h2>
+    <div class="theme-counter" id="themeCounter">Показано тем: 6</div>
+    <div class="themes-grid" id="themesGrid"></div>
+    <div class="load-more" id="loadMore" aria-hidden="true">
+      <div class="load-more-dots"><span></span><span></span><span></span></div>
+    </div>
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="empty-icon" id="emptyIcon">🔍</div>
+      <h3 class="empty-title" id="emptyTitle">Ничего не найдено</h3>
+      <p class="empty-text" id="emptyText">Попробуйте изменить запрос или сбросить фильтр</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <footer class="footer">
+    <p>© 2026 Справочник тем по геометрии • 7–11 класс</p>
+    <div class="footer-actions">
+      <button id="printClassBtn">🖨 Печать класса</button>
+      <button id="exportBtn">Экспорт</button>
+      <button id="importBtn">Импорт</button>
+      <button id="privacyBtn">🔒 Конфиденциальность</button>
+      <a href="https://t.me/babochkaoff" target="_blank" rel="noopener" class="tg-link">✈️ Telegram-канал</a>
+      <a href="#" id="footerTopLink">Наверх ↑</a>
+    </div>
+    <p style="margin-top:12px;font-size:12px;color:var(--text-muted)">
+      Сделано с ❤️ · <a href="https://t.me/babochkaoff" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">@babochkaoff</a>
+    </p>
+  </footer>
+</div>
+<button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <ol><li id="bcGrade">7 класс</li><li id="bcTitle">Название темы</li></ol>
+        </nav>
+        <h2 id="modalTitle">Название темы</h2>
+        <span class="modal-views" id="modalViews">Открыто: 1 раз</span>
+      </div>
+      <button class="close-btn" id="closeBtn" aria-label="Закрыть">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-nav">
+      <button class="modal-nav-btn" id="prevThemeBtn">← Предыдущая тема</button>
+      <button class="modal-nav-btn" id="nextThemeBtn">Следующая тема →</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="printThemeBtn">🖨 Печать</button>
+      <button class="btn-secondary" id="closeBtnBottom">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal settings-modal">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <h2 id="settingsTitle">Настройки</h2>
+        <span class="modal-views" style="margin-top:4px;display:block">Персонализация интерфейса</span>
+      </div>
+      <button class="close-btn" id="closeSettingsBtn" aria-label="Закрыть">×</button>
+    </div>
+    <div class="settings-body">
+      <div class="setting-item">
+        <div class="setting-info">
+          <div class="setting-title">Тема оформления</div>
+          <div class="setting-desc">Светлая или тёмная</div>
+        </div>
+        <div class="setting-control">
+          <button class="segmented-btn" data-theme="light">☀ Светлая</button>
+          <button class="segmented-btn" data-theme="dark">🌙 Тёмная</button>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-info">
+          <div class="setting-title">Анимации</div>
+          <div class="setting-desc">Плавные переходы и эффекты</div>
+        </div>
+        <div class="setting-control">
+          <label class="switch"><input type="checkbox" id="animationsToggle" checked><span class="switch-slider"></span></label>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-info">
+          <div class="setting-title">Размер шрифта</div>
+          <div class="setting-desc">Размер текста в карточках</div>
+        </div>
+        <div class="setting-control">
+          <button class="segmented-btn" id="fontDecrease2">A−</button>
+          <span id="fontSizeLabel" style="font-size:13px;color:var(--text-secondary);min-width:38px;text-align:center">15px</span>
+          <button class="segmented-btn" id="fontIncrease2">A+</button>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-info">
+          <div class="setting-title">Компактные карточки</div>
+          <div class="setting-desc">Уменьшить отступы и шрифт</div>
+        </div>
+        <div class="setting-control">
+          <label class="switch"><input type="checkbox" id="compactToggle"><span class="switch-slider"></span></label>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-info">
+          <div class="setting-title">❄️ Эффект снега</div>
+          <div class="setting-desc">Снегопад поверх страницы</div>
+        </div>
+        <div class="setting-control">
+          <label class="switch"><input type="checkbox" id="snowToggle"><span class="switch-slider"></span></label>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-info">
+          <div class="setting-title">Скорость снега</div>
+          <div class="setting-desc">Как быстро падают снежинки</div>
+        </div>
+        <div class="setting-control">
+          <button class="segmented-btn" data-snowspeed="slow">Медленно</button>
+          <button class="segmented-btn" data-snowspeed="medium">Средне</button>
+          <button class="segmented-btn" data-snowspeed="fast">Быстро</button>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-info">
+          <div class="setting-title">Яркость снега</div>
+          <div class="setting-desc">Насколько заметен снегопад</div>
+        </div>
+        <div class="setting-control">
+          <button class="segmented-btn" data-snowbright="dim">Тускло</button>
+          <button class="segmented-btn" data-snowbright="medium">Средне</button>
+          <button class="segmented-btn" data-snowbright="bright">Ярко</button>
+        </div>
+      </div>
+      <div class="setting-item danger">
+        <div class="setting-info">
+          <div class="setting-title">Сбросить всё</div>
+          <div class="setting-desc">Удалить прогресс, избранное и настройки</div>
+        </div>
+        <div class="setting-control">
+          <button class="danger-btn" id="resetAllBtn">Сбросить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="privacyOverlay" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal privacy-modal">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <h2 id="privacyTitle">🔒 Политика конфиденциальности</h2>
+        <span class="modal-views" style="display:block;margin-top:4px">Обновлено: декабрь 2026</span>
+      </div>
+      <button class="close-btn" id="closePrivacyBtn" aria-label="Закрыть">×</button>
+    </div>
+    <div class="modal-body">
+      <h3>Кратко</h3>
+      <ul>
+        <li><strong>Мы не собираем ваши данные.</strong> Приложение не имеет сервера и не передаёт никакую информацию в интернет.</li>
+        <li><strong>Всё хранится локально.</strong> Прогресс, избранное и настройки сохраняются только в <em>localStorage</em> вашего браузера.</li>
+        <li><strong>Никаких cookie, аналитики и трекеров.</strong> Сайт не использует системы статистики и сторонние скрипты.</li>
+        <li><strong>Полный контроль.</strong> Вы можете в любой момент экспортировать, импортировать или полностью удалить свои данные.</li>
+      </ul>
+      <h3>Какие данные хранятся</h3>
+      <ul>
+        <li>Отметки «Изучено» по темам, избранные темы, счётчики открытий, настройки интерфейса.</li>
+      </ul>
+      <h3>Где хранятся данные</h3>
+      <ul>
+        <li>Только на вашем устройстве, в <em>localStorage</em> браузера. Данные не покидают устройство.</li>
+      </ul>
+      <h3>Удаление данных</h3>
+      <ul>
+        <li>Настройки → «Сбросить всё» — удалит прогресс, избранное и настройки. Очистка данных сайта в браузере также всё удалит.</li>
+      </ul>
+      <h3>Контакты</h3>
+      <ul>
+        <li>Вопросы: <a href="https://t.me/babochkaoff" target="_blank" rel="noopener">Telegram-канал @babochkaoff</a>.</li>
+      </ul>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="closePrivacyBtnBottom">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="print-container" id="printContainer"></div>
+
+<script>
+/* ==========================================================
+   FIX: safe localStorage для sandboxed iframe
+   ========================================================== */
+(function() {
+  try { window.localStorage.getItem('__ls_probe__'); return; } catch (e) {}
+  const mem = Object.create(null);
+  const fake = {
+    getItem: k => (k in mem ? mem[k] : null),
+    setItem: (k, v) => { mem[k] = String(v); },
+    removeItem: k => { delete mem[k]; },
+    clear: () => { for (const k in mem) delete mem[k]; },
+    key: i => Object.keys(mem)[i] ?? null,
+    get length() { return Object.keys(mem).length; }
+  };
+  try { Object.defineProperty(window, 'localStorage', { get: () => fake, configurable: true }); }
+  catch (e2) { try { window.localStorage = fake; } catch (e3) {} }
+})();
+
+/* ==========================================================
+   БАЗА ДАННЫХ ТЕМ (русский — единственный)
+   ========================================================== */
+const data = {
+  7: [
+    { title:"Начальные геометрические сведения",desc:"Точка, прямая, отрезок, луч, угол.",rules:["<strong>Отрезок</strong> — часть прямой, ограниченная двумя точками. Длина: <span class='formula'>AB = |a − b|</span>.","<strong>Угол</strong> — фигура, образованная двумя лучами с общей вершиной. Измеряется в градусах.","<strong>Развёрнутый угол</strong> равен 180°, <strong>прямой</strong> — 90°.","Единицы: 1° = 60′, 1′ = 60″."]},
+    { title:"Смежные и вертикальные углы",desc:"Свойства смежных и вертикальных углов.",rules:["<strong>Смежные углы</strong>: сумма равна 180°: <span class='formula'>∠1 + ∠2 = 180°</span>.","<strong>Вертикальные углы</strong> равны: <span class='formula'>∠1 = ∠2</span>.","Перпендикулярные прямые образуют угол 90°."]},
+    { title:"Признаки равенства треугольников",desc:"Три признака равенства треугольников.",rules:["<strong>1-й признак (СУС):</strong> по двум сторонам и углу между ними.","<strong>2-й признак (УСУ):</strong> по стороне и двум прилежащим углам.","<strong>3-й признак (ССС):</strong> по трём сторонам.","Равные треугольники имеют равные соответствующие элементы."]},
+    { title:"Равнобедренный треугольник",desc:"Свойства и признаки равнобедренного треугольника.",rules:["В равнобедренном треугольнике <strong>углы при основании равны</strong>.","<strong>Медиана</strong>, проведённая к основанию, является <strong>биссектрисой и высотой</strong>.","Обратно: если два угла равны — треугольник равнобедренный.","<strong>Высота</strong> — перпендикуляр из вершины к противоположной стороне; <strong>медиана</strong> делит сторону пополам; <strong>биссектриса</strong> делит угол пополам."]},
+    { title:"Параллельные прямые",desc:"Признаки и свойства параллельных прямых.",rules:["<strong>Накрест лежащие углы</strong> равны: <span class='formula'>∠1 = ∠2</span>.","<strong>Соответственные углы</strong> равны.","<strong>Односторонние углы</strong> в сумме дают 180°: <span class='formula'>∠1 + ∠2 = 180°</span>.","Аксиома параллельности: через точку вне прямой можно провести только одну прямую, параллельную данной."]},
+    { title:"Сумма углов треугольника",desc:"Сумма углов, внешний угол, прямоугольный треугольник.",rules:["Сумма углов треугольника равна 180°: <span class='formula'>∠A + ∠B + ∠C = 180°</span>.","<strong>Внешний угол</strong> равен сумме двух внутренних, не смежных с ним: <span class='formula'>∠внеш = ∠A + ∠B</span>.","В прямоугольном треугольнике сумма острых углов равна 90°.","Катет, лежащий против угла 30°, равен половине гипотенузы."]},
+    { title:"Соотношения между сторонами и углами",desc:"Неравенство треугольника.",rules:["<strong>Неравенство треугольника:</strong> каждая сторона меньше суммы двух других: <span class='formula'>a < b + c</span>.","Против большей стороны лежит больший угол, и наоборот.","В прямоугольном треугольнике гипотенуза больше любого катета."]},
+    { title:"Окружность и круг",desc:"Радиус, диаметр, хорда, касательная.",rules:["<strong>Радиус</strong> — отрезок от центра до точки окружности; <strong>диаметр</strong> <span class='formula'>d = 2r</span>.","<strong>Хорда</strong> — отрезок, соединяющий две точки окружности.","<strong>Касательная</strong> перпендикулярна радиусу, проведённому в точку касания.","<strong>Вписанный угол</strong> равен половине центрального: <span class='formula'>∠впис = ½ ∠центр</span>."]},
+    { title:"Медиана, биссектриса и высота треугольника",desc:"Основные элементы треугольника и их свойства.",rules:["<strong>Медиана</strong> — отрезок от вершины до середины противоположной стороны.","<strong>Биссектриса</strong> — отрезок, делящий угол пополам.","<strong>Высота</strong> — перпендикуляр из вершины к противоположной стороне.","В равнобедренном треугольнике медиана, биссектриса и высота к основанию совпадают.","Медианы пересекаются в одной точке (центроид) и делятся в отношении 2:1 от вершины."]},
+    { title:"Прямоугольный треугольник",desc:"Свойства и элементы прямоугольного треугольника.",rules:["Прямоугольный треугольник имеет один прямой угол (90°).","<strong>Гипотенуза</strong> — сторона напротив прямого угла, наибольшая сторона.","<strong>Катеты</strong> — стороны, образующие прямой угол.","Сумма острых углов равна 90°.","Медиана к гипотенузе равна её половине."]},
+    { title:"Признаки равенства прямоугольных треугольников",desc:"Специальные признаки равенства.",rules:["По двум катетам.","По катету и прилежащему острому углу.","По катету и противолежащему острому углу.","По гипотенузе и острому углу.","По гипотенузе и катету."]},
+    { title:"Многоугольники",desc:"Определение, элементы, сумма углов.",rules:["Многоугольник — фигура, ограниченная замкнутой ломаной.","Вершины, стороны, диагонали.","Сумма углов n-угольника: <span class='formula'>180°(n−2)</span>.","Сумма внешних углов: 360°.","Число диагоналей: <span class='formula'>n(n−3)/2</span>."]},
+    { title:"Выпуклый многоугольник",desc:"Свойства выпуклых многоугольников.",rules:["Все внутренние углы меньше 180°.","Любая диагональ лежит внутри многоугольника.","Сумма углов: <span class='formula'>180°(n−2)</span>.","Сумма внешних углов: 360°.","Правильный многоугольник — выпуклый, все стороны и углы равны."]},
+    { title:"Внешний угол треугольника",desc:"Свойства внешних углов.",rules:["Внешний угол — угол, смежный с внутренним.","Внешний угол равен сумме двух внутренних, не смежных с ним.","Внешний угол больше любого внутреннего, не смежного с ним.","Сумма внешних углов (по одному при каждой вершине) равна 360°."]},
+    { title:"Расстояние от точки до прямой",desc:"Перпендикуляр и наклонная.",rules:["Расстояние от точки до прямой — длина перпендикуляра.","Наклонная — отрезок от точки до прямой, не перпендикулярный ей.","Перпендикуляр короче любой наклонной.","Из двух наклонных больше та, у которой проекция больше.","Равные наклонные имеют равные проекции."]},
+    { title:"Задачи на построение",desc:"Построения циркулем и линейкой.",rules:["Построение отрезка, равного данному.","Построение угла, равного данному.","Построение биссектрисы угла.","Построение середины отрезка.","Построение перпендикуляра к прямой.","Построение треугольника по трём сторонам."]},
+    { title:"Классификация треугольников",desc:"Виды треугольников по углам и сторонам.",rules:["По углам: остроугольные, прямоугольные, тупоугольные.","По сторонам: разносторонние, равнобедренные, равносторонние.","В равностороннем треугольнике все углы равны 60°.","Периметр: <span class='formula'>P = a + b + c</span>.","Сумма углов любого треугольника равна 180°."]},
+    { title:"Свойства хорд окружности",desc:"Хорды, дуги и их свойства.",rules:["Хорда соединяет две точки окружности.","Равные хорды стягивают равные дуги.","Диаметр, перпендикулярный хорде, делит её пополам.","Равные хорды равноудалены от центра.","Вписанный угол, опирающийся на диаметр, равен 90°."]},
+    { title:"Касательная к окружности",desc:"Свойства касательной.",rules:["Касательная — прямая, имеющая с окружностью одну общую точку.","Касательная перпендикулярна радиусу в точке касания.","Отрезки касательных из одной точки равны.","Центр окружности лежит на биссектрисе угла между касательными.","Секущая пересекает окружность в двух точках."]},
+    { title:"Вписанные углы",desc:"Вписанные углы и их свойства.",rules:["Вписанный угол — угол с вершиной на окружности.","Вписанный угол равен половине центрального, опирающегося на ту же дугу.","Вписанные углы, опирающиеся на одну дугу, равны.","Вписанный угол, опирающийся на диаметр, равен 90°.","Сумма противоположных углов вписанного четырёхугольника равна 180°."]}
+  ],
+  8: [
+    { title:"Четырёхугольники",desc:"Параллелограмм, прямоугольник, ромб, квадрат, трапеция.",rules:["<strong>Параллелограмм:</strong> противоположные стороны и углы равны; диагонали точкой пересечения делятся пополам.","<strong>Прямоугольник:</strong> диагонали равны.","<strong>Ромб:</strong> диагонали перпендикулярны и делят углы пополам.","<strong>Квадрат</strong> — прямоугольник и ромб одновременно.","<strong>Трапеция:</strong> две стороны параллельны. Средняя линия: <span class='formula'>m = (a + b) / 2</span>."]},
+    { title:"Площадь фигур",desc:"Формулы площадей основных фигур.",rules:["Прямоугольник: <span class='formula'>S = a · b</span>","Параллелограмм: <span class='formula'>S = a · h</span>","Треугольник: <span class='formula'>S = ½ a · h</span>","Трапеция: <span class='formula'>S = (a + b) / 2 · h</span>","Квадрат: <span class='formula'>S = a²</span>"]},
+    { title:"Подобные треугольники",desc:"Признаки подобия, отношение площадей.",rules:["<strong>1-й признак:</strong> два угла одного равны двум углам другого.","<strong>2-й признак:</strong> две стороны пропорциональны, углы между ними равны.","<strong>3-й признак:</strong> три стороны пропорциональны.","Отношение площадей: <span class='formula'>S₁ / S₂ = k²</span>.","<strong>Средняя линия треугольника</strong> равна половине стороны: <span class='formula'>m = a / 2</span>."]},
+    { title:"Теорема Пифагора",desc:"Теорема Пифагора и её применение.",rules:["Квадрат гипотенузы равен сумме квадратов катетов: <span class='formula'>c² = a² + b²</span>.","Гипотенуза: <span class='formula'>c = √(a² + b²)</span>.","Катет: <span class='formula'>a = √(c² − b²)</span>.","Пифагоровы тройки: (3, 4, 5), (5, 12, 13), (8, 15, 17)."]},
+    { title:"Синус, косинус, тангенс",desc:"Тригонометрические функции острого угла.",rules:["<span class='formula'>sin A = противолежащий / гипотенуза</span>","<span class='formula'>cos A = прилежащий / гипотенуза</span>","<span class='formula'>tg A = противолежащий / прилежащий</span>","Основное тождество: <span class='formula'>sin²A + cos²A = 1</span>.","Значения: sin 30° = ½, cos 60° = ½, tg 45° = 1."]},
+    { title:"Вписанные и описанные окружности",desc:"Окружность, вписанная и описанная около треугольника.",rules:["В <strong>описанной</strong> окружности центр — пересечение серединных перпендикуляров; <span class='formula'>R = abc / (4S)</span>.","В <strong>вписанной</strong> окружности центр — пересечение биссектрис; <span class='formula'>r = S / p</span>, <span class='formula'>p = (a + b + c) / 2</span>.","В прямоугольном треугольнике: <span class='formula'>r = (a + b − c) / 2</span>."]},
+    { title:"Векторы",desc:"Понятие вектора, операции над векторами.",rules:["<strong>Вектор</strong> — направленный отрезок. Обозначение: <span class='formula'>→a</span>.","Сложение: <strong>правило треугольника</strong> и <strong>правило параллелограмма</strong>.","Вычитание: <span class='formula'>→a − →b = →a + (−→b)</span>.","Умножение на число: <span class='formula'>k·→a</span> — длина умножается на |k|.","Векторы сонаправлены, если коллинеарны и одинаково направлены."]},
+    { title:"Средняя линия трапеции",desc:"Свойства средней линии трапеции.",rules:["Средняя линия трапеции параллельна основаниям: <span class='formula'>m = (a + b) / 2</span>.","<strong>Теорема Фалеса:</strong> если на одной стороне угла отложить равные отрезки и через их концы провести параллельные прямые, то на другой стороне тоже отложатся равные отрезки."]},
+    { title:"Параллелограмм: свойства и признаки",desc:"Подробное изучение параллелограмма.",rules:["Противоположные стороны равны и параллельны.","Противоположные углы равны.","Диагонали точкой пересечения делятся пополам.","Сумма соседних углов равна 180°.","Признак: если в четырёхугольнике противоположные стороны равны — это параллелограмм."]},
+    { title:"Прямоугольник: свойства и признаки",desc:"Свойства прямоугольника.",rules:["Все углы прямые.","Диагонали равны.","Диагонали точкой пересечения делятся пополам.","Признак: если в параллелограмме диагонали равны — это прямоугольник.","Площадь: <span class='formula'>S = a·b</span>."]},
+    { title:"Ромб: свойства и признаки",desc:"Свойства ромба.",rules:["Все стороны равны.","Диагонали перпендикулярны.","Диагонали делят углы пополам.","Диагонали точкой пересечения делятся пополам.","Площадь: <span class='formula'>S = (d₁·d₂)/2</span>."]},
+    { title:"Квадрат",desc:"Свойства квадрата.",rules:["Все стороны равны, все углы прямые.","Диагонали равны и перпендикулярны.","Диагонали делят углы пополам.","<span class='formula'>S = a²</span>, <span class='formula'>S = d²/2</span>.","Квадрат — прямоугольник и ромб одновременно."]},
+    { title:"Трапеция: виды и свойства",desc:"Равнобедренная и прямоугольная трапеция.",rules:["Трапеция — четырёхугольник с двумя параллельными сторонами.","<strong>Равнобедренная:</strong> боковые стороны равны, углы при основаниях равны.","<strong>Прямоугольная:</strong> одна боковая сторона перпендикулярна основаниям.","Средняя линия: <span class='formula'>m = (a + b)/2</span>.","Площадь: <span class='formula'>S = (a + b)/2 · h</span>."]},
+    { title:"Теорема Фалеса",desc:"Пропорциональные отрезки.",rules:["Если на одной стороне угла отложить равные отрезки и через их концы провести параллельные прямые, то на другой стороне отложатся равные отрезки.","Обобщённая теорема Фалеса: параллельные прямые отсекают пропорциональные отрезки.","<span class='formula'>AB/A₁B₁ = BC/B₁C₁</span>."]},
+    { title:"Пропорциональные отрезки в треугольнике",desc:"Свойства пропорциональных отрезков.",rules:["Биссектриса делит противоположную сторону на отрезки, пропорциональные прилежащим сторонам.","Средняя линия треугольника параллельна стороне и равна её половине.","Медианы делятся в отношении 2:1.","Пропорциональные отрезки в прямоугольном треугольнике: <span class='formula'>h² = a·b</span>."]},
+    { title:"Средняя линия треугольника",desc:"Свойства средней линии.",rules:["Средняя линия соединяет середины двух сторон.","Параллельна третьей стороне.","Равна половине третьей стороны: <span class='formula'>m = a/2</span>.","Три средние линии делят треугольник на 4 равных треугольника.","Площадь каждого из них равна ¼ площади исходного."]},
+    { title:"Формула Герона",desc:"Площадь треугольника по трём сторонам.",rules:["<span class='formula'>S = √(p(p−a)(p−b)(p−c))</span>, где p — полупериметр.","<span class='formula'>p = (a + b + c)/2</span>.","Применима для любого треугольника.","Удобна, когда известны все три стороны."]},
+    { title:"Вписанная окружность в четырёхугольник",desc:"Свойства описанного четырёхугольника.",rules:["В четырёхугольник можно вписать окружность, если суммы противоположных сторон равны: <span class='formula'>a + c = b + d</span>.","Центр вписанной окружности — пересечение биссектрис.","Радиус: <span class='formula'>r = S/p</span>.","В ромб всегда можно вписать окружность."]},
+    { title:"Описанная окружность около четырёхугольника",desc:"Свойства вписанного четырёхугольника.",rules:["Около четырёхугольника можно описать окружность, если сумма противоположных углов равна 180°.","Центр — пересечение серединных перпендикуляров.","Вписанный четырёхугольник: сумма противоположных углов = 180°.","Около прямоугольника и квадрата всегда можно описать окружность."]},
+    { title:"Площадь треугольника через синус",desc:"Формула площади через две стороны и угол.",rules:["<span class='formula'>S = ½·a·b·sin C</span>.","<span class='formula'>S = ½·a·b·sin A·sin B / sin(A+B)</span>.","Площадь параллелограмма: <span class='formula'>S = a·b·sin α</span>.","Площадь ромба: <span class='formula'>S = a²·sin α</span>."]}
+  ],
+  9: [
+    { title:"Подобие фигур",desc:"Гомотетия, подобие произвольных фигур.",rules:["<strong>Гомотетия</strong> — преобразование, при котором все расстояния умножаются на коэффициент k.","Отношение площадей подобных фигур: <span class='formula'>S₁ / S₂ = k²</span>.","Отношение периметров подобных фигур равно k."]},
+    { title:"Метод координат",desc:"Координаты, расстояние, уравнение окружности и прямой.",rules:["Расстояние между точками: <span class='formula'>d = √((x₂−x₁)² + (y₂−y₁)²)</span>.","Середина отрезка: <span class='formula'>x = (x₁+x₂)/2, y = (y₁+y₂)/2</span>.","Уравнение окружности: <span class='formula'>(x−a)² + (y−b)² = R²</span>.","Уравнение прямой: <span class='formula'>ax + by + c = 0</span>.","Координаты вектора: <span class='formula'>→a = (x₂−x₁; y₂−y₁)</span>."]},
+    { title:"Соотношения в треугольнике",desc:"Теорема синусов и косинусов.",rules:["<strong>Теорема косинусов:</strong> <span class='formula'>c² = a² + b² − 2ab·cos C</span>.","<strong>Теорема синусов:</strong> <span class='formula'>a / sin A = b / sin B = c / sin C = 2R</span>.","Площадь треугольника: <span class='formula'>S = ½ ab·sin C</span>.","Формула Герона: <span class='formula'>S = √(p(p−a)(p−b)(p−c))</span>, <span class='formula'>p = (a+b+c)/2</span>."]},
+    { title:"Правильные многоугольники",desc:"Правильные многоугольники и окружности.",rules:["Сумма углов n-угольника: <span class='formula'>180°·(n − 2)</span>.","Угол правильного n-угольника: <span class='formula'>α = 180°·(n − 2) / n</span>.","Радиус описанной окружности: <span class='formula'>R = a / (2·sin(180°/n))</span>.","Радиус вписанной окружности: <span class='formula'>r = a / (2·tg(180°/n))</span>."]},
+    { title:"Длина окружности и площадь круга",desc:"Длина окружности, площадь круга и его частей.",rules:["Длина окружности: <span class='formula'>C = 2πR</span>.","Площадь круга: <span class='formula'>S = πR²</span>.","Длина дуги: <span class='formula'>l = πR·α / 180°</span>.","Площадь сектора: <span class='formula'>S = πR²·α / 360°</span>.","Площадь сегмента = площадь сектора − площадь треугольника."]},
+    { title:"Движения плоскости",desc:"Симметрия, поворот, параллельный перенос.",rules:["<strong>Осевая симметрия</strong> — отражение относительно прямой.","<strong>Центральная симметрия</strong> — поворот на 180° вокруг точки.","<strong>Параллельный перенос</strong> — сдвиг всех точек на один вектор.","<strong>Поворот</strong> — вращение вокруг точки на заданный угол.","Движение сохраняет расстояния и углы."]},
+    { title:"Скалярное произведение векторов",desc:"Угол между векторами, скалярное произведение.",rules:["Скалярное произведение: <span class='formula'>→a·→b = |→a|·|→b|·cos φ</span>.","В координатах: <span class='formula'>→a·→b = x₁x₂ + y₁y₂</span>.","Угол между векторами: <span class='formula'>cos φ = (→a·→b) / (|→a|·|→b|)</span>.","Векторы перпендикулярны, если <span class='formula'>→a·→b = 0</span>."]},
+    { title:"Площадь круга и сектора",desc:"Формулы площади круга, сектора, сегмента.",rules:["Площадь круга: <span class='formula'>S = πR²</span>.","Площадь сектора: <span class='formula'>S = πR²·α / 360°</span>.","Площадь сегмента: <span class='formula'>S = Sсектора − Sтреугольника</span>.","Длина дуги: <span class='formula'>l = πR·α / 180°</span>."]},
+    { title:"Теорема синусов",desc:"Отношение сторон и углов треугольника.",rules:["<span class='formula'>a/sin A = b/sin B = c/sin C = 2R</span>.","R — радиус описанной окружности.","Стороны пропорциональны синусам противолежащих углов.","Применяется для решения треугольников."]},
+    { title:"Теорема косинусов",desc:"Квадрат стороны через две другие.",rules:["<span class='formula'>c² = a² + b² − 2ab·cos C</span>.","Следствие: <span class='formula'>cos C = (a² + b² − c²)/(2ab)</span>.","При C = 90°: <span class='formula'>c² = a² + b²</span> (Пифагор).","Применяется для нахождения сторон и углов."]},
+    { title:"Решение треугольников",desc:"Методы решения треугольников.",rules:["По двум сторонам и углу между ними (теорема косинусов).","По стороне и двум прилежащим углам (теорема синусов).","По трём сторонам (теорема косинусов).","По двум сторонам и углу против одной из них (два случая).","Сумма углов: <span class='formula'>A + B + C = 180°</span>."]},
+    { title:"Формула Герона",desc:"Площадь по трём сторонам.",rules:["<span class='formula'>S = √(p(p−a)(p−b)(p−c))</span>.","<span class='formula'>p = (a+b+c)/2</span> — полупериметр.","Удобна при известных сторонах.","Применяется в задачах на площадь."]},
+    { title:"Уравнение окружности",desc:"Уравнение окружности на плоскости.",rules:["<span class='formula'>(x−a)² + (y−b)² = R²</span>.","(a; b) — центр окружности.","R — радиус.","Если центр в начале координат: <span class='formula'>x² + y² = R²</span>."]},
+    { title:"Уравнение прямой",desc:"Различные формы уравнения прямой.",rules:["<span class='formula'>ax + by + c = 0</span> — общее уравнение.","<span class='formula'>y = kx + b</span> — с угловым коэффициентом.","k = tg α, где α — угол наклона.","<span class='formula'>x/a + y/b = 1</span> — в отрезках.","<span class='formula'>(y−y₁)/(y₂−y₁) = (x−x₁)/(x₂−x₁)</span> — через две точки."]},
+    { title:"Координаты середины отрезка",desc:"Середина отрезка в координатах.",rules:["<span class='formula'>x = (x₁ + x₂)/2</span>.","<span class='formula'>y = (y₁ + y₂)/2</span>.","Расстояние между точками: <span class='formula'>d = √((x₂−x₁)² + (y₂−y₁)²)</span>.","Деление отрезка в отношении: <span class='formula'>x = (x₁ + λx₂)/(1 + λ)</span>."]},
+    { title:"Векторы в координатах",desc:"Операции с векторами через координаты.",rules:["Координаты вектора: <span class='formula'>→a = (x₂−x₁; y₂−y₁)</span>.","Длина: <span class='formula'>|→a| = √(x² + y²)</span>.","Сложение: <span class='formula'>→a + →b = (x₁+x₂; y₁+y₂)</span>.","Умножение на число: <span class='formula'>k·→a = (kx; ky)</span>.","Коллинеарность: <span class='formula'>x₁y₂ − x₂y₁ = 0</span>."]},
+    { title:"Отношение площадей подобных фигур",desc:"Связь площадей с коэффициентом подобия.",rules:["<span class='formula'>S₁/S₂ = k²</span>, где k — коэффициент подобия.","Отношение периметров равно k.","Отношение соответствующих элементов равно k.","Отношение объёмов подобных тел равно k³."]},
+    { title:"Хорды и дуги окружности",desc:"Свойства хорд и дуг.",rules:["Равные хорды стягивают равные дуги.","Диаметр, перпендикулярный хорде, делит её пополам.","Равные хорды равноудалены от центра.","Вписанный угол равен половине дуги, на которую опирается.","Угол между касательной и хордой равен половине дуги."]},
+    { title:"Вписанные и описанные четырёхугольники",desc:"Свойства вписанного и описанного четырёхугольника.",rules:["Вписанный: сумма противоположных углов = 180°.","Описанный: суммы противоположных сторон равны.","Около прямоугольника можно описать окружность.","В ромб можно вписать окружность.","Условие вписанности: <span class='formula'>∠A + ∠C = ∠B + ∠D = 180°</span>."]},
+    { title:"Касательная и секущая к окружности",desc:"Взаимодействие прямой и окружности.",rules:["Касательная перпендикулярна радиусу.","Отрезки касательных из одной точки равны.","Теорема о касательной и секущей: <span class='formula'>t² = a·b</span>.","Секущие из одной точки: <span class='formula'>a·b = c·d</span>.","Угол между двумя секущими равен полусумме дуг."]}
+  ],
+  10: [
+    { title:"Аксиомы стереометрии",desc:"Основные аксиомы и следствия.",rules:["<strong>Аксиома 1:</strong> через три точки, не лежащие на одной прямой, проходит плоскость, и притом только одна.","<strong>Аксиома 2:</strong> если две точки прямой лежат в плоскости, то вся прямая лежит в этой плоскости.","<strong>Аксиома 3:</strong> если две плоскости имеют общую точку, то они пересекаются по прямой.","Следствия: через прямую и точку вне её проходит единственная плоскость; через две пересекающиеся прямые — единственная плоскость."]},
+    { title:"Параллельность прямых и плоскостей",desc:"Параллельные прямые в пространстве.",rules:["Две прямые в пространстве <strong>параллельны</strong>, если лежат в одной плоскости и не пересекаются.","<strong>Признак параллельности прямой и плоскости:</strong> если прямая, не лежащая в плоскости, параллельна какой-либо прямой этой плоскости, то она параллельна плоскости.","Если плоскость проходит через прямую, параллельную другой плоскости, и пересекает её, то линия пересечения параллельна данной прямой."]},
+    { title:"Параллельность плоскостей",desc:"Признаки и свойства параллельных плоскостей.",rules:["<strong>Признак:</strong> если две пересекающиеся прямые одной плоскости параллельны двум прямым другой плоскости, то плоскости параллельны.","Если две параллельные плоскости пересечены третьей, то линии пересечения параллельны.","Отрезки параллельных прямых, заключённые между параллельными плоскостями, равны."]},
+    { title:"Перпендикулярность прямой и плоскости",desc:"Признак перпендикулярности.",rules:["Прямая <strong>перпендикулярна плоскости</strong>, если она перпендикулярна любой прямой этой плоскости.","<strong>Признак:</strong> если прямая перпендикулярна двум пересекающимся прямым плоскости, то она перпендикулярна самой плоскости.","Если две прямые перпендикулярны одной плоскости, то они параллельны."]},
+    { title:"Перпендикуляр и наклонная",desc:"Расстояние от точки до плоскости, теорема о трёх перпендикулярах.",rules:["<strong>Перпендикуляр</strong> — кратчайшее расстояние от точки до плоскости.","<strong>Наклонная</strong> — отрезок от точки до плоскости, не перпендикулярный ей.","<strong>Теорема о трёх перпендикулярах:</strong> прямая в плоскости, перпендикулярная проекции наклонной, перпендикулярна и самой наклонной.","Проекция наклонной: <span class='formula'>d = √(l² − h²)</span>."]},
+    { title:"Угол между прямой и плоскостью",desc:"Определение угла, проекция фигуры.",rules:["Угол между прямой и плоскостью — угол между прямой и её проекцией на эту плоскость.","<span class='formula'>sin α = h / l</span>, где h — перпендикуляр, l — наклонная.","Если прямая параллельна плоскости, угол равен 0°.","Если прямая перпендикулярна плоскости, угол равен 90°."]},
+    { title:"Двугранный угол",desc:"Двугранный угол, перпендикулярность плоскостей.",rules:["<strong>Двугранный угол</strong> — фигура, образованная двумя полуплоскостями с общей границей.","Измеряется линейным углом — углом между перпендикулярами к ребру в каждой грани.","Плоскости <strong>перпендикулярны</strong>, если двугранный угол между ними равен 90°.","<strong>Признак:</strong> если плоскость проходит через прямую, перпендикулярную другой плоскости, то эти плоскости перпендикулярны."]},
+    { title:"Многогранники",desc:"Призма, пирамида, правильные многогранники.",rules:["<strong>Призма:</strong> <span class='formula'>Sбок = P·h</span>, <span class='formula'>V = Sосн·h</span>.","<strong>Пирамида:</strong> <span class='formula'>V = ⅓·Sосн·h</span>.","<strong>Правильная пирамида:</strong> апофема — высота боковой грани.","Правильные многогранники: тетраэдр (4), куб (6), октаэдр (8), додекаэдр (12), икосаэдр (20) граней.","Теорема Эйлера: <span class='formula'>В − Р + Г = 2</span>."]},
+    { title:"Скрещивающиеся прямые",desc:"Определение и свойства.",rules:["Скрещивающиеся прямые не лежат в одной плоскости.","Они не пересекаются и не параллельны.","Признак: если одна прямая лежит в плоскости, а другая пересекает её в точке, не лежащей на первой прямой, то прямые скрещиваются.","Через две скрещивающиеся прямые можно провести параллельные плоскости."]},
+    { title:"Угол между прямыми в пространстве",desc:"Определение и вычисление.",rules:["Угол между прямыми — угол между параллельными им прямыми, проходящими через одну точку.","Угол между скрещивающимися прямыми: <span class='formula'>0° < α ≤ 90°</span>.","Для вычисления используется параллельный перенос.","В координатах: <span class='formula'>cos φ = |→a·→b|/(|→a|·|→b|)</span>."]},
+    { title:"Перпендикулярность плоскостей",desc:"Признак и свойства.",rules:["Плоскости перпендикулярны, если двугранный угол между ними равен 90°.","Признак: если плоскость содержит прямую, перпендикулярную другой плоскости, то плоскости перпендикулярны.","Если две плоскости перпендикулярны, то прямая в одной из них, перпендикулярная линии пересечения, перпендикулярна другой плоскости.","Пример: стены комнаты перпендикулярны полу."]},
+    { title:"Расстояние между скрещивающимися прямыми",desc:"Общий перпендикуляр.",rules:["Расстояние — длина общего перпендикуляра.","Общий перпендикуляр — отрезок, перпендикулярный обеим прямым.","Через одну из прямых проводят плоскость, параллельную другой.","Расстояние равно расстоянию от второй прямой до этой плоскости.","В координатах: по формуле расстояния от точки до плоскости."]},
+    { title:"Параллелепипед",desc:"Свойства параллелепипеда.",rules:["Параллелепипед — призма с параллелограммом в основании.","Противоположные грани равны и параллельны.","Диагонали пересекаются в одной точке и делятся пополам.","Прямоугольный параллелепипед: все грани — прямоугольники.","Диагональ: <span class='formula'>d² = a² + b² + c²</span>."]},
+    { title:"Призма",desc:"Виды и свойства призмы.",rules:["Призма — многогранник с двумя равными параллельными основаниями.","Боковые грани — параллелограммы.","Прямая призма: боковые рёбра перпендикулярны основаниям.","Правильная призма: прямая + правильный многоугольник в основании.","Площадь боковой поверхности: <span class='formula'>Sбок = P·h</span>."]},
+    { title:"Пирамида",desc:"Виды и свойства пирамиды.",rules:["Пирамида — многогранник с основанием и боковыми гранями-треугольниками.","Правильная пирамида: основание — правильный многоугольник, вершина проецируется в центр.","Апофема — высота боковой грани правильной пирамиды.","Объём: <span class='formula'>V = ⅓·Sосн·h</span>.","Площадь боковой поверхности: <span class='formula'>Sбок = ½·P·l</span> (l — апофема)."]},
+    { title:"Усечённая пирамида",desc:"Свойства усечённой пирамиды.",rules:["Получается сечением пирамиды плоскостью, параллельной основанию.","Верхнее и нижнее основания подобны.","Боковые грани — трапеции.","Объём: <span class='formula'>V = ⅓·h·(S₁ + √(S₁S₂) + S₂)</span>.","Правильная усечённая пирамида: боковые грани — равнобедренные трапеции."]},
+    { title:"Правильные многогранники",desc:"Пять правильных многогранников.",rules:["Правильные многогранники: все грани — равные правильные многоугольники.","Тетраэдр (4 грани), куб (6), октаэдр (8), додекаэдр (12), икосаэдр (20).","Теорема Эйлера: <span class='formula'>В − Р + Г = 2</span>.","В — вершины, Р — рёбра, Г — грани.","Сумма плоских углов при вершине < 360°."]},
+    { title:"Площадь поверхности призмы",desc:"Формулы площади призмы.",rules:["<span class='formula'>Sбок = P·h</span> (для прямой призмы).","<span class='formula'>Sполн = Sбок + 2·Sосн</span>.","Для наклонной призмы: <span class='formula'>Sбок = P⊥·l</span>, где P⊥ — периметр перпендикулярного сечения.","Объём: <span class='formula'>V = Sосн·h</span>.","Прямоугольный параллелепипед: <span class='formula'>Sполн = 2(ab + bc + ac)</span>."]},
+    { title:"Площадь поверхности пирамиды",desc:"Формулы площади пирамиды.",rules:["<span class='formula'>Sполн = Sбок + Sосн</span>.","Правильная пирамида: <span class='formula'>Sбок = ½·P·l</span>, где l — апофема.","Объём: <span class='formula'>V = ⅓·Sосн·h</span>.","Правильный тетраэдр: <span class='formula'>Sполн = √3·a²</span>.","Площадь боковой поверхности — сумма площадей боковых граней."]},
+    { title:"Объём прямоугольного параллелепипеда",desc:"Формулы объёма.",rules:["<span class='formula'>V = a·b·c</span>.","<span class='formula'>V = Sосн·h</span>.","Диагональ: <span class='formula'>d = √(a² + b² + c²)</span>.","Куб: <span class='formula'>V = a³</span>.","Единицы объёма: 1 см³ = 1000 мм³, 1 м³ = 1000 дм³."]}
+  ],
+  11: [
+    { title:"Векторы в пространстве",desc:"Векторы и операции над ними в пространстве.",rules:["Вектор в пространстве: <span class='formula'>→a = (x; y; z)</span>.","Длина вектора: <span class='formula'>|→a| = √(x² + y² + z²)</span>.","Скалярное произведение: <span class='formula'>→a·→b = x₁x₂ + y₁y₂ + z₁z₂</span>.","Угол между векторами: <span class='formula'>cos φ = (→a·→b) / (|→a|·|→b|)</span>."]},
+    { title:"Метод координат в пространстве",desc:"Координаты, расстояние, уравнение сферы и плоскости.",rules:["Расстояние между точками: <span class='formula'>d = √((x₂−x₁)² + (y₂−y₁)² + (z₂−z₁)²)</span>.","Уравнение сферы: <span class='formula'>(x−a)² + (y−b)² + (z−c)² = R²</span>.","Уравнение плоскости: <span class='formula'>ax + by + cz + d = 0</span>.","Середина отрезка: <span class='formula'>x = (x₁+x₂)/2, y = (y₁+y₂)/2, z = (z₁+z₂)/2</span>."]},
+    { title:"Цилиндр",desc:"Площадь поверхности и объём цилиндра.",rules:["Площадь боковой поверхности: <span class='formula'>Sбок = 2πRh</span>.","Площадь полной поверхности: <span class='formula'>Sполн = 2πR(R + h)</span>.","Объём: <span class='formula'>V = πR²h</span>.","Осевое сечение — прямоугольник со сторонами 2R и h."]},
+    { title:"Конус",desc:"Площадь поверхности и объём конуса.",rules:["Площадь боковой поверхности: <span class='formula'>Sбок = πRl</span>.","Площадь полной поверхности: <span class='formula'>Sполн = πR(R + l)</span>.","Объём: <span class='formula'>V = ⅓πR²h</span>.","Связь: <span class='formula'>l² = R² + h²</span>.","Усечённый конус: <span class='formula'>V = ⅓πh(R₁² + R₁R₂ + R₂²)</span>."]},
+    { title:"Сфера и шар",desc:"Уравнение сферы, площадь сферы, объём шара.",rules:["Уравнение сферы: <span class='formula'>(x−a)² + (y−b)² + (z−c)² = R²</span>.","Площадь сферы: <span class='formula'>S = 4πR²</span>.","Объём шара: <span class='formula'>V = 4/3·πR³</span>.","Объём шарового сегмента: <span class='formula'>V = πh²(R − h/3)</span>."]},
+    { title:"Объёмы тел",desc:"Объём призмы, пирамиды, цилиндра, конуса, шара.",rules:["Призма: <span class='formula'>V = Sосн·h</span>.","Пирамида: <span class='formula'>V = ⅓·Sосн·h</span>.","Цилиндр: <span class='formula'>V = πR²h</span>.","Конус: <span class='formula'>V = ⅓πR²h</span>.","Шар: <span class='formula'>V = 4/3·πR³</span>.","Усечённая пирамида: <span class='formula'>V = ⅓h(S₁ + √(S₁S₂) + S₂)</span>."]},
+    { title:"Площади поверхностей тел вращения",desc:"Площадь боковой и полной поверхности.",rules:["Цилиндр: <span class='formula'>Sбок = 2πRh</span>, <span class='formula'>Sполн = 2πR(R+h)</span>.","Конус: <span class='formula'>Sбок = πRl</span>, <span class='formula'>Sполн = πR(R+l)</span>.","Сфера: <span class='formula'>S = 4πR²</span>.","Усечённый конус: <span class='formula'>Sбок = π(R₁+R₂)l</span>."]},
+    { title:"Комбинации тел",desc:"Вписанные и описанные многогранники и тела вращения.",rules:["Шар, вписанный в цилиндр: <span class='formula'>Rшара = Rцилиндра = h/2</span>.","Шар, описанный около цилиндра: <span class='formula'>R = √(Rц² + (h/2)²)</span>.","Шар, вписанный в конус: <span class='formula'>r = (R·h) / (l + R)</span>.","Шар, описанный около конуса: <span class='formula'>R = (l²) / (2h)</span>.","Вписанный шар в куб: <span class='formula'>r = a/2</span>; описанный: <span class='formula'>R = a√3/2</span>."]},
+    { title:"Уравнение плоскости",desc:"Уравнение плоскости в пространстве.",rules:["<span class='formula'>ax + by + cz + d = 0</span>.","Вектор нормали: <span class='formula'>→n = (a; b; c)</span>.","Через три точки: определитель.","Плоскость через точку с нормалью: <span class='formula'>a(x−x₀) + b(y−y₀) + c(z−z₀) = 0</span>.","Угол между плоскостями: <span class='formula'>cos φ = |→n₁·→n₂|/(|→n₁|·|→n₂|)</span>."]},
+    { title:"Расстояние от точки до плоскости",desc:"Формула расстояния.",rules:["<span class='formula'>d = |ax₀ + by₀ + cz₀ + d|/√(a² + b² + c²)</span>.","Точка (x₀; y₀; z₀), плоскость ax + by + cz + d = 0.","Расстояние между параллельными плоскостями.","Применяется в задачах стереометрии."]},
+    { title:"Угол между прямой и плоскостью (координаты)",desc:"Вычисление через векторы.",rules:["<span class='formula'>sin φ = |→s·→n|/(|→s|·|→n|)</span>.","→s — направляющий вектор прямой.","→n — нормальный вектор плоскости.","φ — угол между прямой и плоскостью.","В координатах: <span class='formula'>→s = (p; q; r)</span>."]},
+    { title:"Угол между плоскостями",desc:"Двугранный угол через нормали.",rules:["<span class='formula'>cos φ = |→n₁·→n₂|/(|→n₁|·|→n₂|)</span>.","→n₁, →n₂ — нормали к плоскостям.","Угол между плоскостями: <span class='formula'>0° ≤ φ ≤ 90°</span>.","Если <span class='formula'>→n₁·→n₂ = 0</span> — плоскости перпендикулярны.","Двугранный угол может быть тупым или острым."]},
+    { title:"Расстояние между скрещивающимися прямыми",desc:"Координатный метод.",rules:["<span class='formula'>d = |(→a·→b·→c)|/|→a × →b|</span>.","→a, →b — направляющие прямых.","→c — вектор между точками на прямых.","Смешанное произведение.","Альтернатива: через уравнение плоскости."]},
+    { title:"Усечённый конус",desc:"Свойства усечённого конуса.",rules:["Образуется сечением конуса параллельно основанию.","<span class='formula'>Sбок = π(R₁ + R₂)·l</span>.","<span class='formula'>V = ⅓πh(R₁² + R₁R₂ + R₂²)</span>.","Осевое сечение — равнобедренная трапеция.","<span class='formula'>l² = h² + (R₁ − R₂)²</span>."]},
+    { title:"Усечённая пирамида",desc:"Свойства усечённой пирамиды.",rules:["Основания подобны.","Боковые грани — трапеции.","<span class='formula'>V = ⅓h(S₁ + √(S₁S₂) + S₂)</span>.","Правильная: боковые грани — равнобедренные трапеции.","Апофема — высота боковой грани."]},
+    { title:"Шаровой сегмент",desc:"Объём и площадь шарового сегмента.",rules:["Шаровой сегмент — часть шара, отсечённая плоскостью.","<span class='formula'>V = πh²(R − h/3)</span>.","<span class='formula'>S = 2πRh</span> — площадь сферической части.","h — высота сегмента.","Основание — круг радиуса <span class='formula'>r = √(2Rh − h²)</span>."]},
+    { title:"Шаровой сектор",desc:"Объём шарового сектора.",rules:["<span class='formula'>V = ⅔πR²h</span>.","Состоит из шарового сегмента и конуса.","<span class='formula'>S = πR(2h + r)</span>.","r — радиус основания.","h — высота сектора."]},
+    { title:"Вписанные и описанные сферы",desc:"Сферы около и внутри многогранников.",rules:["В куб: <span class='formula'>r = a/2</span>, <span class='formula'>R = a√3/2</span>.","В параллелепипед: <span class='formula'>r = h/2</span>.","Около прямоугольного параллелепипеда: <span class='formula'>R = d/2</span>.","В пирамиду: <span class='formula'>r = 3V/Sполн</span>.","Около пирамиды: R — пересечение серединных перпендикуляров."]},
+    { title:"Касательная плоскость к сфере",desc:"Свойства касательной плоскости.",rules:["Касательная плоскость имеет со сферой одну общую точку.","Радиус, проведённый в точку касания, перпендикулярен касательной плоскости.","Плоскость, перпендикулярная радиусу в его конце, — касательная.","Уравнение: <span class='formula'>a(x−x₀) + b(y−y₀) + c(z−z₀) = 0</span>.","Расстояние от центра до касательной плоскости равно R."]},
+    { title:"Сечения тел вращения",desc:"Сечения цилиндра, конуса, шара.",rules:["Цилиндр: осевое сечение — прямоугольник; параллельное основанию — круг.","Конус: осевое сечение — равнобедренный треугольник; параллельное основанию — круг.","Шар: любое сечение — круг.","Сечение шара плоскостью: <span class='formula'>r = √(R² − d²)</span>.","d — расстояние от центра до плоскости."]}
+  ]
+};
+
+/* ==========================================================
+   СОСТОЯНИЕ
+   ========================================================== */
+const PAGE_SIZE = 6;
+let currentGrade = 7;
+let searchQuery = '';
+let favoritesFilter = false;
+let visibleCount = PAGE_SIZE;
+let currentModalGrade = null;
+let currentModalIndex = null;
+let lastFocusedElement = null;
+let loadMoreObserver = null;
+
+let progress   = loadJSON('geometry_progress', {});
+let favorites  = loadJSON('geometry_favorites', {});
+let views      = loadJSON('geometry_views', {});
+let fontSize   = parseInt(localStorage.getItem('geometry_font_size') || '15', 10);
+
+let settings = {
+  animations: localStorage.getItem('geometry_animations') !== 'false',
+  compact:    localStorage.getItem('geometry_compact') === 'true',
+  snow:       localStorage.getItem('geometry_snow') === 'true',
+  snowSpeed:  localStorage.getItem('geometry_snow_speed') || 'medium',
+  snowBright: localStorage.getItem('geometry_snow_bright') || 'medium'
+};
+
+function loadJSON(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch (e) { return fallback; }
+}
+function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+function updateFavCounter() {
+  const ff = document.getElementById('favFilter');
+  if (!ff) return;
+  const list = data[currentGrade] || [];
+  let n = 0;
+  list.forEach((_, i) => { if (favorites[currentGrade + '-' + i]) n++; });
+  ff.textContent = '★ Избранное (' + n + ')';
+}
+
+/* ==========================================================
+   СНЕГ
+   ========================================================== */
+class Snow {
+  constructor(canvas) {
+    this.canvas = canvas; this.ctx = canvas.getContext('2d');
+    this.flakes = []; this.running = false; this.rafId = null;
+    this.speed = 1; this.brightness = 0.7;
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+  }
+  resize() { this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight; if (this.running) this.createFlakes(); }
+  createFlakes() {
+    const count = Math.min(180, Math.floor(this.canvas.width * this.canvas.height / 14000));
+    this.flakes = [];
+    for (let i = 0; i < count; i++) this.flakes.push({
+      x: Math.random() * this.canvas.width, y: Math.random() * this.canvas.height,
+      r: Math.random() * 2.2 + 0.8, speedY: Math.random() * 1.4 + 0.6,
+      speedX: Math.random() * 0.6 - 0.3, opacity: Math.random() * 0.5 + 0.4,
+      drift: Math.random() * 0.02 + 0.005, phase: Math.random() * Math.PI * 2
+    });
+  }
+  draw() {
+    const ctx = this.ctx;
+    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    for (const f of this.flakes) {
+      f.y += f.speedY * this.speed; f.phase += f.drift;
+      f.x += Math.sin(f.phase) * 0.6 + f.speedX * this.speed;
+      if (f.y > this.canvas.height + 10) { f.y = -10; f.x = Math.random() * this.canvas.width; }
+      if (f.x > this.canvas.width + 10) f.x = -10;
+      if (f.x < -10) f.x = this.canvas.width + 10;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + (f.opacity * this.brightness) + ')';
+      ctx.fill();
+    }
+  }
+  start() {
+    if (this.running) return;
+    this.running = true; this.canvas.classList.add('active');
+    this.resize(); this.createFlakes();
+    const loop = () => { if (!this.running) return; this.draw(); this.rafId = requestAnimationFrame(loop); };
+    loop();
+  }
+  stop() {
+    this.running = false;
+    if (this.rafId) cancelAnimationFrame(this.rafId);
+    this.canvas.classList.remove('active');
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+  }
+  setSpeed(s) { this.speed = s; }
+  setBrightness(b) { this.brightness = b; }
+}
+const snow = new Snow(document.getElementById('snowCanvas'));
+function snowSpeedValue(s) { return s === 'slow' ? 0.5 : s === 'fast' ? 1.8 : 1; }
+function snowBrightValue(b) { return b === 'dim' ? 0.35 : b === 'bright' ? 1.0 : 0.7; }
+function applySnowSettings() {
+  if (settings.snow) { snow.setSpeed(snowSpeedValue(settings.snowSpeed)); snow.setBrightness(snowBrightValue(settings.snowBright)); snow.start(); }
+  else snow.stop();
+}
+
+/* ==========================================================
+   ТЕМА / ШРИФТ / НАСТРОЙКИ
+   ========================================================== */
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  document.getElementById('themeToggle').textContent = dark ? '☀️' : '🌙';
+  localStorage.setItem('geometry_theme', dark ? 'dark' : 'light');
+  const isDark = document.body.classList.contains('dark');
+  document.querySelectorAll('.segmented-btn[data-theme]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.theme === (isDark ? 'dark' : 'light'));
+  });
+}
+const FONT_MIN = 12, FONT_MAX = 20;
+function applyFontSize(size) {
+  fontSize = Math.max(FONT_MIN, Math.min(FONT_MAX, size));
+  document.body.style.setProperty('--card-font-size', fontSize + 'px');
+  localStorage.setItem('geometry_font_size', fontSize);
+  document.getElementById('fontDecrease').disabled = fontSize <= FONT_MIN;
+  document.getElementById('fontIncrease').disabled = fontSize >= FONT_MAX;
+  const lbl = document.getElementById('fontSizeLabel');
+  if (lbl) lbl.textContent = fontSize + 'px';
+}
+function applySettings() {
+  document.body.classList.toggle('no-animations', !settings.animations);
+  document.body.classList.toggle('compact', settings.compact);
+  const a = document.getElementById('animationsToggle');
+  const c = document.getElementById('compactToggle');
+  const s = document.getElementById('snowToggle');
+  if (a) a.checked = settings.animations;
+  if (c) c.checked = settings.compact;
+  if (s) s.checked = settings.snow;
+  const isDark = document.body.classList.contains('dark');
+  document.querySelectorAll('.segmented-btn[data-theme]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.theme === (isDark ? 'dark' : 'light'));
+  });
+  document.querySelectorAll('.segmented-btn[data-snowspeed]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.snowspeed === settings.snowSpeed);
+  });
+  document.querySelectorAll('.segmented-btn[data-snowbright]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.snowbright === settings.snowBright);
+  });
+  const lbl = document.getElementById('fontSizeLabel');
+  if (lbl) lbl.textContent = fontSize + 'px';
+}
+function saveSettings() {
+  localStorage.setItem('geometry_animations', settings.animations ? 'true' : 'false');
+  localStorage.setItem('geometry_compact', settings.compact ? 'true' : 'false');
+  localStorage.setItem('geometry_snow', settings.snow ? 'true' : 'false');
+  localStorage.setItem('geometry_snow_speed', settings.snowSpeed);
+  localStorage.setItem('geometry_snow_bright', settings.snowBright);
+}
+
+/* ==========================================================
+   ТОСТЫ / ESCAPE / HIGHLIGHT
+   ========================================================== */
+function showToast(text) {
+  const container = document.getElementById('toastContainer');
+  while (container.children.length >= 3) container.removeChild(container.firstChild);
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+  toast.textContent = text;
+  container.appendChild(toast);
+  requestAnimationFrame(() => toast.classList.add('show'));
+  setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 350); }, 2000);
+}
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function highlight(text, query) {
+  const escaped = escapeHtml(text);
+  if (!query) return escaped;
+  const escapedQuery = escapeHtml(query);
+  const rx = escapedQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (!rx) return escaped;
+  return escaped.replace(new RegExp('(' + rx + ')', 'gi'), '<mark>$1</mark>');
+}
+
+/* ==========================================================
+   ФИЛЬТРАЦИЯ + БЕСКОНЕЧНАЯ ПРОКРУТКА
+   ========================================================== */
+function getFilteredThemes(grade) {
+  const list = data[grade] || [];
+  const q = searchQuery.trim().toLowerCase();
+  return list.filter((t, i) => {
+    const key = grade + '-' + i;
+    if (favoritesFilter && !favorites[key]) return false;
+    if (q) {
+      const hay = (t.title + ' ' + t.desc).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).map(t => ({ theme: t, index: list.indexOf(t) }));
+}
+
+function renderGrade(grade, reset) {
+  if (reset === undefined) reset = true;
+  const grid = document.getElementById('themesGrid');
+  const emptyState = document.getElementById('emptyState');
+  const counter = document.getElementById('themeCounter');
+  const title = document.getElementById('gradeTitle');
+  const loadMore = document.getElementById('loadMore');
+
+  const all = data[grade] || [];
+  const filtered = getFilteredThemes(grade);
+  const total = all.length;
+  const shownTotal = filtered.length;
+
+  if (reset) {
+    grid.innerHTML = '';
+    visibleCount = PAGE_SIZE;
+  }
+
+  title.textContent = 'Темы: ' + grade + ' класс';
+  if (favoritesFilter && !searchQuery.trim()) counter.textContent = 'Избранных: ' + shownTotal;
+  else if (searchQuery.trim()) counter.textContent = 'Найдено: ' + shownTotal + ' из ' + total;
+  else counter.textContent = 'Показано тем: ' + Math.min(visibleCount, shownTotal);
+
+  if (shownTotal === 0) {
+    emptyState.hidden = false;
+    loadMore.classList.add('hidden');
+    if (favoritesFilter && !searchQuery.trim()) {
+      document.getElementById('emptyIcon').textContent = '★';
+      document.getElementById('emptyTitle').textContent = 'Пока нет избранных тем';
+      document.getElementById('emptyText').textContent = 'Нажмите ★ на карточке, чтобы добавить тему в избранное';
+    } else if (searchQuery.trim()) {
+      document.getElementById('emptyIcon').textContent = '🔍';
+      document.getElementById('emptyTitle').textContent = 'Ничего не найдено';
+      document.getElementById('emptyText').textContent = 'Попробуйте изменить запрос или сбросить фильтр';
+    } else {
+      document.getElementById('emptyIcon').textContent = '📚';
+      document.getElementById('emptyTitle').textContent = 'Нет тем';
+      document.getElementById('emptyText').textContent = 'В этом классе пока нет тем';
+    }
+    updateProgress(); return;
+  }
+  emptyState.hidden = true;
+
+  const toShow = Math.min(visibleCount, shownTotal);
+  const alreadyShown = grid.children.length;
+
+  for (let i = alreadyShown; i < toShow; i++) {
+    const item = filtered[i];
+    const index = item.index;
+    const key = grade + '-' + index;
+    const isFav = !!favorites[key];
+    const isStudied = !!progress[key];
+    const theme = item.theme;
+
+    const card = document.createElement('article');
+    card.className = 'theme-card' + (isStudied ? ' studied' : '');
+    card.dataset.grade = grade;
+    card.dataset.index = index;
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', theme.title);
+
+    // Анимация: для новых карточек — с задержкой, для уже показанных — без
+    const animDelay = (i - alreadyShown) * 45;
+    card.style.animationDelay = animDelay + 'ms';
+
+    card.innerHTML = `<div class="card-top"><span class="num">${index + 1}</span><div class="card-actions"><button class="fav-btn${isFav ? ' active' : ''}" data-action="fav" aria-label="Добавить в избранное" aria-pressed="${isFav}">${isFav ? '★' : '☆'}</button><button class="progress-btn${isStudied ? ' active' : ''}" data-action="progress" aria-label="Отметить как изученное" aria-pressed="${isStudied}">✓</button></div></div><h3>${highlight(theme.title, searchQuery)}</h3><p>${highlight(theme.desc, searchQuery)}</p>`;
+
+    card.addEventListener('mousemove', e => {
+      if (!settings.animations) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+
+    grid.appendChild(card);
+  }
+
+  // Показать/скрыть индикатор загрузки
+  if (toShow < shownTotal) loadMore.classList.remove('hidden');
+  else loadMore.classList.add('hidden');
+
+  updateProgress();
+}
+
+function loadMoreThemes() {
+  const filtered = getFilteredThemes(currentGrade);
+  if (visibleCount >= filtered.length) return;
+  visibleCount = Math.min(visibleCount + PAGE_SIZE, filtered.length);
+  renderGrade(currentGrade, false);
+  // Обновить счётчик
+  const counter = document.getElementById('themeCounter');
+  if (!searchQuery.trim() && !favoritesFilter) {
+    counter.textContent = 'Показано тем: ' + visibleCount;
+  }
+}
+
+function setupInfiniteScroll() {
+  const sentinel = document.getElementById('loadMore');
+  if (!sentinel) return;
+  if (loadMoreObserver) loadMoreObserver.disconnect();
+  loadMoreObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      const filtered = getFilteredThemes(currentGrade);
+      if (visibleCount < filtered.length) {
+        loadMoreThemes();
+      }
+    }
+  }, { rootMargin: '250px' });
+  loadMoreObserver.observe(sentinel);
+}
+
+/* ==========================================================
+   ПРОГРЕСС / СТАТИСТИКА
+   ========================================================== */
+function updateProgress() {
+  const total = (data[currentGrade] || []).length;
+  let done = 0;
+  for (let i = 0; i < total; i++) if (progress[currentGrade + '-' + i]) done++;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('progressLabel').textContent = 'Изучено: ' + done + ' из ' + total;
+  const bar = document.getElementById('progressBar');
+  bar.setAttribute('aria-valuenow', done);
+  bar.setAttribute('aria-valuemax', total);
+  const fill = document.getElementById('progressFill');
+  fill.style.width = pct + '%';
+  if (settings.animations) {
+    fill.classList.remove('pulse'); void fill.offsetWidth;
+    fill.classList.add('pulse');
+    setTimeout(() => fill.classList.remove('pulse'), 700);
+  }
+  updateStats();
+}
+function updateStats() {
+  const statsEl = document.getElementById('stats');
+  let totalAll = 0, doneAll = 0;
+  const rows = [];
+  for (const g of [7,8,9,10,11]) {
+    const list = data[g] || [];
+    let d = 0;
+    list.forEach((_, i) => { if (progress[g + '-' + i]) d++; });
+    totalAll += list.length; doneAll += d;
+    rows.push(g + ' класс: ' + d + ' из ' + list.length);
+  }
+  const pct = totalAll ? Math.round(doneAll / totalAll * 100) : 0;
+  statsEl.innerHTML =
+    '<div>Всего тем: <strong>' + totalAll + '</strong> • Изучено: <strong>' + doneAll + '</strong> • Прогресс: <strong>' + pct + '%</strong></div>' +
+    '<div style="margin-top:6px">' + rows.join(' • ') + '</div>';
+}
+
+/* ==========================================================
+   МОДАЛКА ТЕМЫ
+   ========================================================== */
+const modalOverlay = document.getElementById('modalOverlay');
+const modalBody = document.getElementById('modalBody');
+const modalTitle = document.getElementById('modalTitle');
+const bcGrade = document.getElementById('bcGrade');
+const bcTitle = document.getElementById('bcTitle');
+const modalViews = document.getElementById('modalViews');
+const prevBtn = document.getElementById('prevThemeBtn');
+const nextBtn = document.getElementById('nextThemeBtn');
+
+function openModal(grade, index) {
+  lastFocusedElement = document.activeElement;
+  showTheme(grade, index);
+  modalOverlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('closeBtn').focus(), 50);
+}
+function showTheme(grade, index) {
+  const list = data[grade] || [];
+  const theme = list[index];
+  if (!theme) return;
+  currentModalGrade = grade; currentModalIndex = index;
+  const key = grade + '-' + index;
+  bcGrade.textContent = grade + ' класс';
+  bcTitle.textContent = theme.title;
+  modalTitle.textContent = theme.title;
+  views[key] = (views[key] || 0) + 1;
+  saveJSON('geometry_views', views);
+  modalViews.textContent = 'Открыто: ' + views[key] + ' раз';
+  prevBtn.disabled = index <= 0;
+  nextBtn.disabled = index >= list.length - 1;
+  modalBody.innerHTML = '<h3>Правила и формулы</h3><ul>' + theme.rules.map(r => '<li>' + r + '</li>').join('') + '</ul>';
+  modalBody.querySelectorAll('.formula').forEach(span => {
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn'; btn.setAttribute('aria-label', 'Копировать формулу'); btn.textContent = '📋';
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      copyToClipboard(span.textContent.trim());
+      showToast('Скопировано');
+    });
+    span.appendChild(btn);
+  });
+  modalBody.scrollTop = 0;
+  document.getElementById('modal').scrollTo({ top: 0, behavior: 'smooth' });
+}
+function closeModal() {
+  modalOverlay.classList.remove('show');
+  document.body.style.overflow = '';
+  if (lastFocusedElement && lastFocusedElement.focus) setTimeout(() => lastFocusedElement.focus(), 50);
+}
+
+const settingsOverlay = document.getElementById('settingsOverlay');
+function openSettings() {
+  lastFocusedElement = document.activeElement;
+  applySettings(); settingsOverlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('closeSettingsBtn').focus(), 50);
+}
+function closeSettings() {
+  settingsOverlay.classList.remove('show');
+  document.body.style.overflow = '';
+  if (lastFocusedElement && lastFocusedElement.focus) setTimeout(() => lastFocusedElement.focus(), 50);
+}
+const privacyOverlay = document.getElementById('privacyOverlay');
+function openPrivacy() {
+  lastFocusedElement = document.activeElement;
+  privacyOverlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('closePrivacyBtn').focus(), 50);
+}
+function closePrivacy() {
+  privacyOverlay.classList.remove('show');
+  document.body.style.overflow = '';
+  if (lastFocusedElement && lastFocusedElement.focus) setTimeout(() => lastFocusedElement.focus(), 50);
+}
+
+/* ==========================================================
+   COPY / RIPPLE / FOCUS / PRINT / EXPORT
+   ========================================================== */
+function copyToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  else fallbackCopy(text);
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function attachRipple(btn, e) {
+  if (!settings.animations) return;
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const x = e.clientX - rect.left - size / 2;
+  const y = e.clientY - rect.top - size / 2;
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  ripple.style.width = size + 'px'; ripple.style.height = size + 'px';
+  ripple.style.left = x + 'px'; ripple.style.top = y + 'px';
+  const cs = getComputedStyle(btn);
+  if (cs.position === 'static') btn.style.position = 'relative';
+  if (cs.overflow !== 'hidden') btn.style.overflow = 'hidden';
+  btn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 700);
+}
+function trapFocus(e, container) {
+  if (e.key !== 'Tab') return;
+  const focusables = container.querySelectorAll('button:not([disabled]), [tabindex]:not([tabindex="-1"]), a[href], input:not([disabled]), select:not([disabled])');
+  if (!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+function printTheme() { document.body.classList.add('printing-theme'); window.print(); setTimeout(() => document.body.classList.remove('printing-theme'), 500); }
+function printClass() {
+  const list = data[currentGrade] || [];
+  if (!list.length) { showToast('Нет тем для печати'); return; }
+  const container = document.getElementById('printContainer');
+  container.innerHTML = '<h1>Геометрия — ' + currentGrade + ' класс</h1>' +
+    list.map((t, i) => '<div style="margin-bottom:20px"><h2>' + (i + 1) + '. ' + escapeHtml(t.title) + '</h2><ul>' + t.rules.map(r => '<li>' + r + '</li>').join('') + '</ul></div>').join('');
+  document.body.classList.add('printing-class'); window.print();
+  setTimeout(() => document.body.classList.remove('printing-class'), 500);
+}
+function exportProgress() {
+  const payload = {
+    progress: loadJSON('geometry_progress', {}), favorites: loadJSON('geometry_favorites', {}),
+    views: loadJSON('geometry_views', {}),
+    theme: localStorage.getItem('geometry_theme') || 'light',
+    fontSize: localStorage.getItem('geometry_font_size') || '15',
+    animations: settings.animations, compact: settings.compact,
+    snow: settings.snow, snowSpeed: settings.snowSpeed, snowBright: settings.snowBright
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'geometry-progress.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Прогресс экспортирован');
+}
+function importProgress() {
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = '.json';
+  input.addEventListener('change', e => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const d = JSON.parse(ev.target.result);
+        if (typeof d !== 'object' || d === null) throw new Error('bad');
+        if (d.progress) { progress = d.progress; saveJSON('geometry_progress', progress); }
+        if (d.favorites) { favorites = d.favorites; saveJSON('geometry_favorites', favorites); }
+        if (d.views) { views = d.views; saveJSON('geometry_views', views); }
+        if (d.theme) applyTheme(d.theme === 'dark');
+        if (d.fontSize) applyFontSize(parseInt(d.fontSize, 10) || 15);
+        if (typeof d.animations === 'boolean') settings.animations = d.animations;
+        if (typeof d.compact === 'boolean') settings.compact = d.compact;
+        if (typeof d.snow === 'boolean') settings.snow = d.snow;
+        if (d.snowSpeed) settings.snowSpeed = d.snowSpeed;
+        if (d.snowBright) settings.snowBright = d.snowBright;
+        saveSettings(); applySettings(); applySnowSettings();
+        renderGrade(currentGrade, true); updateStats();
+        showToast('Прогресс импортирован');
+      } catch (err) { showToast('Ошибка импорта: неверный формат'); }
+    };
+    reader.readAsText(file);
+  });
+  input.click();
+}
+
+/* ==========================================================
+   ИНИЦИАЛИЗАЦИЯ
+   ========================================================== */
+(function init() {
+  applyTheme(localStorage.getItem('geometry_theme') === 'dark');
+  applyFontSize(fontSize);
+  applySettings();
+  applySnowSettings();
+
+  // Первичный рендер + сброс старых ключей локализации
+  localStorage.removeItem('geometry_lang');
+  updateFavCounter();
+  renderGrade(currentGrade, true);
+  updateStats();
+  setupInfiniteScroll();
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const isDark = !document.body.classList.contains('dark');
+    applyTheme(isDark);
+    showToast(isDark ? 'Тёмная тема включена' : 'Светлая тема включена');
+  });
+  document.getElementById('fontDecrease').addEventListener('click', () => {
+    applyFontSize(fontSize - 1); showToast('Шрифт: ' + fontSize + 'px');
+  });
+  document.getElementById('fontIncrease').addEventListener('click', () => {
+    applyFontSize(fontSize + 1); showToast('Шрифт: ' + fontSize + 'px');
+  });
+
+  document.getElementById('settingsBtn').addEventListener('click', openSettings);
+  document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+  settingsOverlay.addEventListener('click', e => { if (e.target === settingsOverlay) closeSettings(); });
+
+  settingsOverlay.querySelectorAll('.segmented-btn[data-theme]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyTheme(btn.dataset.theme === 'dark');
+      showToast(btn.dataset.theme === 'dark' ? 'Тёмная тема' : 'Светлая тема');
+    });
+  });
+  document.getElementById('animationsToggle').addEventListener('change', e => {
+    settings.animations = e.target.checked;
+    saveSettings(); applySettings();
+    showToast(settings.animations ? 'Анимации включены' : 'Анимации отключены');
+  });
+  document.getElementById('fontDecrease2').addEventListener('click', () => applyFontSize(fontSize - 1));
+  document.getElementById('fontIncrease2').addEventListener('click', () => applyFontSize(fontSize + 1));
+  document.getElementById('compactToggle').addEventListener('change', e => {
+    settings.compact = e.target.checked;
+    saveSettings(); applySettings();
+    showToast(settings.compact ? 'Компактные карточки' : 'Обычные карточки');
+  });
+  document.getElementById('snowToggle').addEventListener('change', e => {
+    settings.snow = e.target.checked;
+    saveSettings(); applySnowSettings();
+    showToast(settings.snow ? 'Снег включён' : 'Снег выключен');
+  });
+  settingsOverlay.querySelectorAll('.segmented-btn[data-snowspeed]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      settings.snowSpeed = btn.dataset.snowspeed;
+      saveSettings(); applySettings(); applySnowSettings();
+    });
+  });
+  settingsOverlay.querySelectorAll('.segmented-btn[data-snowbright]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      settings.snowBright = btn.dataset.snowbright;
+      saveSettings(); applySettings(); applySnowSettings();
+    });
+  });
+  document.getElementById('resetAllBtn').addEventListener('click', () => {
+    if (!confirm('Сбросить ВСЁ: прогресс, избранное, просмотры и настройки?')) return;
+    ['geometry_progress','geometry_favorites','geometry_views','geometry_theme','geometry_font_size','geometry_animations','geometry_compact','geometry_snow','geometry_snow_speed','geometry_snow_bright','geometry_lang'].forEach(k => localStorage.removeItem(k));
+    progress = {}; favorites = {}; views = {};
+    settings = { animations: true, compact: false, snow: false, snowSpeed: 'medium', snowBright: 'medium' };
+    applyTheme(false); applyFontSize(15); applySettings(); applySnowSettings();
+    renderGrade(currentGrade, true); updateStats();
+    showToast('Всё сброшено'); closeSettings();
+  });
+
+  document.getElementById('privacyBtn').addEventListener('click', openPrivacy);
+  document.getElementById('closePrivacyBtn').addEventListener('click', closePrivacy);
+  document.getElementById('closePrivacyBtnBottom').addEventListener('click', closePrivacy);
+  privacyOverlay.addEventListener('click', e => { if (e.target === privacyOverlay) closePrivacy(); });
+
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+  searchInput.addEventListener('input', () => {
+    searchQuery = searchInput.value;
+    searchClear.hidden = !searchQuery;
+    renderGrade(currentGrade, true);
+  });
+  searchClear.addEventListener('click', () => {
+    searchInput.value = ''; searchQuery = ''; searchClear.hidden = true;
+    renderGrade(currentGrade, true); searchInput.focus();
+  });
+
+  const favFilter = document.getElementById('favFilter');
+  favFilter.addEventListener('click', () => {
+    favoritesFilter = !favoritesFilter;
+    favFilter.classList.toggle('active', favoritesFilter);
+    favFilter.setAttribute('aria-pressed', favoritesFilter);
+    updateFavCounter(); renderGrade(currentGrade, true);
+  });
+
+  document.getElementById('categories').addEventListener('click', e => {
+    const btn = e.target.closest('.category-btn'); if (!btn) return;
+    currentGrade = parseInt(btn.dataset.grade, 10);
+    document.querySelectorAll('.category-btn').forEach(b => b.classList.toggle('active', b === btn));
+    searchQuery = ''; searchInput.value = ''; searchClear.hidden = true;
+    favoritesFilter = false;
+    favFilter.classList.remove('active'); favFilter.setAttribute('aria-pressed', false);
+    updateFavCounter(); renderGrade(currentGrade, true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('randomBtn').addEventListener('click', () => {
+    const filtered = getFilteredThemes(currentGrade);
+    if (!filtered.length) { showToast('Нет тем для выбора'); return; }
+    const pick = filtered[Math.floor(Math.random() * filtered.length)];
+    openModal(currentGrade, pick.index);
+  });
+
+  document.getElementById('resetProgress').addEventListener('click', () => {
+    if (!confirm('Сбросить прогресс изучения для всех классов?')) return;
+    progress = {}; saveJSON('geometry_progress', progress);
+    renderGrade(currentGrade, true); updateStats();
+    showToast('Прогресс сброшен');
+  });
+
+  document.getElementById('themesGrid').addEventListener('click', e => {
+    const btn = e.target.closest('[data-action]');
+    if (btn) {
+      e.stopPropagation();
+      attachRipple(btn, e);
+      const card = btn.closest('.theme-card');
+      const grade = parseInt(card.dataset.grade, 10);
+      const index = parseInt(card.dataset.index, 10);
+      const key = grade + '-' + index;
+      if (btn.dataset.action === 'fav') {
+        favorites[key] = !favorites[key];
+        saveJSON('geometry_favorites', favorites);
+        showToast(favorites[key] ? 'Добавлено в избранное' : 'Удалено из избранного');
+        updateFavCounter();
+        if (favoritesFilter && !favorites[key]) {
+          if (settings.animations) {
+            card.style.transition = 'opacity .3s ease, transform .3s ease';
+            card.style.opacity = '0'; card.style.transform = 'scale(.85)';
+            setTimeout(() => renderGrade(currentGrade, true), 280);
+          } else renderGrade(currentGrade, true);
+        } else {
+          updateCardVisual(card, grade, index);
+          if (settings.animations) {
+            btn.classList.remove('pop-anim'); void btn.offsetWidth;
+            btn.classList.add('pop-anim');
+            setTimeout(() => btn.classList.remove('pop-anim'), 420);
+          }
+        }
+        return;
+      }
+      if (btn.dataset.action === 'progress') {
+        progress[key] = !progress[key];
+        saveJSON('geometry_progress', progress);
+        updateCardVisual(card, grade, index);
+        updateProgress();
+        if (settings.animations) {
+          btn.classList.remove('pop-anim'); void btn.offsetWidth;
+          btn.classList.add('pop-anim');
+          setTimeout(() => btn.classList.remove('pop-anim'), 420);
+        }
+        return;
+      }
+      return;
+    }
+    const card = e.target.closest('.theme-card');
+    if (card) {
+      attachRipple(card, e);
+      openModal(parseInt(card.dataset.grade, 10), parseInt(card.dataset.index, 10));
+    }
+  });
+
+  document.getElementById('themesGrid').addEventListener('keydown', e => {
+    const card = e.target.closest('.theme-card');
+    if (!card || e.target !== card) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openModal(parseInt(card.dataset.grade, 10), parseInt(card.dataset.index, 10));
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      const cards = [...document.querySelectorAll('.theme-card')];
+      const i = cards.indexOf(card);
+      if (i < cards.length - 1) cards[i + 1].focus();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const cards = [...document.querySelectorAll('.theme-card')];
+      const i = cards.indexOf(card);
+      if (i > 0) cards[i - 1].focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      document.querySelector('.theme-card')?.focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      const cards = document.querySelectorAll('.theme-card');
+      cards[cards.length - 1]?.focus();
+    }
+  });
+  document.getElementById('categories').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const btns = [...document.querySelectorAll('.category-btn')];
+    const cur = btns.findIndex(b => b.classList.contains('active'));
+    const next = e.key === 'ArrowRight' ? (cur + 1) % btns.length : (cur - 1 + btns.length) % btns.length;
+    btns[next].click(); btns[next].focus();
+  });
+
+  document.getElementById('closeBtn').addEventListener('click', closeModal);
+  document.getElementById('closeBtnBottom').addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+  document.getElementById('prevThemeBtn').addEventListener('click', () => {
+    if (currentModalIndex > 0) showTheme(currentModalGrade, currentModalIndex - 1);
+  });
+  document.getElementById('nextThemeBtn').addEventListener('click', () => {
+    if (currentModalIndex < data[currentModalGrade].length - 1) showTheme(currentModalGrade, currentModalIndex + 1);
+  });
+  document.getElementById('printThemeBtn').addEventListener('click', printTheme);
+
+  document.addEventListener('keydown', e => {
+    const privacyOpen = privacyOverlay.classList.contains('show');
+    const settingsOpen = settingsOverlay.classList.contains('show');
+    const modalOpen = modalOverlay.classList.contains('show');
+    if (privacyOpen) {
+      if (e.key === 'Escape') closePrivacy();
+      else if (e.key === 'Tab') trapFocus(e, privacyOverlay.querySelector('.modal'));
+      return;
+    }
+    if (settingsOpen) {
+      if (e.key === 'Escape') closeSettings();
+      else if (e.key === 'Tab') trapFocus(e, settingsOverlay.querySelector('.modal'));
+      return;
+    }
+    if (!modalOpen) return;
+    if (e.key === 'Escape') closeModal();
+    else if (e.key === 'ArrowLeft') { if (currentModalIndex > 0) showTheme(currentModalGrade, currentModalIndex - 1); }
+    else if (e.key === 'ArrowRight') { if (currentModalIndex < data[currentModalGrade].length - 1) showTheme(currentModalGrade, currentModalIndex + 1); }
+    else if (e.key === 'Tab') trapFocus(e, document.getElementById('modal'));
+  });
+
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => { backToTop.classList.toggle('visible', window.scrollY > 300); }, { passive: true });
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.getElementById('footerTopLink').addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  document.getElementById('printClassBtn').addEventListener('click', printClass);
+  document.getElementById('exportBtn').addEventListener('click', exportProgress);
+  document.getElementById('importBtn').addEventListener('click', importProgress);
+
+  document.addEventListener('click', e => {
+    if (!settings.animations) return;
+    const btn = e.target.closest('button, .category-btn, .fav-filter, .random-btn, .segmented-btn, .btn-secondary, .modal-nav-btn, .tg-link');
+    if (!btn) return;
+    if (btn.closest('[data-action]')) return;
+    attachRipple(btn, e);
+  }, true);
+
+  window.addEventListener('afterprint', () => {
+    document.body.classList.remove('printing-class');
+    document.body.classList.remove('printing-theme');
+  });
+})();
+</script>
+</body>
+</html>
